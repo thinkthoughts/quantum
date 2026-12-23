@@ -1,0 +1,18 @@
+{
+ "rlt": {
+  "main": "6514e29a59e2805b7feded176763318afe05b1d5"
+ },
+ "rlt-rv": {
+  "rlt-sdk-004c-semantic": "2f5910b3a4eb9a6a7b3c6d2de41f7b1d237ca0a6",
+  "rlt-oxi-001-integration": "5b8a95e3541be478cee18e3a52305681daa41641",
+  "rlt-oxi-001-o3": "018f2148b21c1b20cedd353506b0706adef46b94",
+  "rlt-oxi-001-f1": "f84821441724ea5f8a0606facbca025447a7d4f4",
+  "rlt-oxi-001-f1-c1": "41a30114ede4f435cd045ca9910713e2806839e1",
+  "rlt-studio-001": "e3d413b0bd4d4abbc72105933d422541c6f5386c",
+  "rlt-studio-002-acceptance": "0b42a7fa8ffb1378c637e027bdc34c7a03904e07"
+ },
+ "sister": {
+  "main": "7fa57ee5630ec2ea7c0a194b4da8fa1161eb93ea",
+  "sister-p2-draft-handoff": "350b69dbbfe6610243cafdba75c144ca0008d5ab"
+ }
+}

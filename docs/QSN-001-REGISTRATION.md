@@ -1,6 +1,6 @@
 # QSN-001 — One quantum record in four lanes: registration
 
-Prepared 2026-12-23. **State: REGISTERED, for Dan's review. No code is written and nothing is deployed.** First bounded implementation candidate of the [quantum workspace roadmap](https://github.com/thinkthoughts/rlt/blob/rlt-priority-register-001/plans/QUANTUM-WORKSPACE-ROADMAP.md) (step Q1). Implementation starts when Dan approves it; later changes are logged as amendments.
+Prepared 2026-12-23. **State: APPROVED by Dan and built on 2026-12-23. Nothing is deployed.** See the [amendments](#amendments) and the [review page](QSN-001-REVIEW.md). First bounded implementation candidate of the [quantum workspace roadmap](https://github.com/thinkthoughts/rlt/blob/rlt-priority-register-001/plans/QUANTUM-WORKSPACE-ROADMAP.md) (step Q1). Implementation starts when Dan approves it; later changes are logged as amendments.
 
 ## Aim
 
@@ -115,3 +115,11 @@ A second record; new quantum computation or proof; Stim runs; a change to RLT-RV
 ## Gate
 
 Dan reviews the wording and the lane of every statement, rebuilds the record, and reads the page on a phone and a desktop. Merging and deployment are separate decisions.
+
+## Amendments
+
+Logged during implementation, 2026-12-23. The 23 controls and their required results are unchanged.
+
+1. The row "d_X ≥ 8, hence 8 ≤ d_X ≤ 10" is shown as two statements, P3 and P4, because L8 asks for the interval's own status.
+2. P6 checks links in two parts: the test confirms that every path exists at the pinned commit, and `tests/links-opened.json` records when each link was opened in a signed-out browser. A changed link fails the control until it is opened again.
+3. The deployment tool is a copy of sister's in this repository, so the sister repository stays unchanged. It also refuses to start with under 50 MiB free.

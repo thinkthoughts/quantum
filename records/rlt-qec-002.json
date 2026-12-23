@@ -1,0 +1,158 @@
+{
+ "format": "quantum-record/1",
+ "id": "RLT-QEC-002",
+ "title": "How small can a hidden error be? A 90-qubit base complex",
+ "summary": "An error-correcting code can miss an error that looks like nothing happened. This record is about the smallest such error in one half of one small construction. It is mathematics and computation; no device was involved.",
+ "text_origin": "Status words are copied from the tables of the linked documents. All other text is a written summary.",
+ "lanes": {
+  "convention": [
+   {
+    "id": "C1",
+    "status": "STATED",
+    "text": "The object is a 90-qubit complex over the group Z15 × Z3, given by A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹, with arithmetic modulo 2. Only one of its two sectors, X, is studied. d_X means the smallest number of qubits in an X cycle that is not a boundary.",
+    "basis": "Definitions chosen before the calculation, following the upstream Lean source.",
+    "source": {
+     "label": "RLT-QEC-002b, sections 1 and 2",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
+   }
+  ],
+  "proof": [
+   {
+    "id": "P1",
+    "status": "CERTIFICATE_CHECKED",
+    "text": "A search listed 46 cycles, and all of them are boundaries. Both boundary maps have rank 41. So the X sector has k = 8.",
+    "bound": "none",
+    "basis": "Certificates that a separate short program checks.",
+    "trusts": [
+     "the checking program and Python",
+     "a reviewed dimension argument, for k"
+    ],
+    "methods": [],
+    "combines": [],
+    "source": {
+     "label": "RLT-QEC-002b, section 8",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
+   },
+   {
+    "id": "P2",
+    "status": "CERTIFICATE_CHECKED",
+    "text": "d_X ≤ 10",
+    "bound": "upper",
+    "basis": "One explicit cycle of weight 10, with a certificate that it is not a boundary.",
+    "trusts": [
+     "the checking program and Python"
+    ],
+    "methods": [],
+    "combines": [],
+    "source": {
+     "label": "RLT-QEC-002b, section 8",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
+   },
+   {
+    "id": "P3",
+    "status": "REVIEWED_ARGUMENT",
+    "text": "d_X ≥ 8",
+    "bound": "lower",
+    "basis": "Every cycle of weight 7 or less is on the list of 46 from P1, and each of those is a boundary. That the list is complete rests on a written argument that was reviewed, and on the program that carries it out.",
+    "trusts": [
+     "the reviewed completeness argument",
+     "a match between that argument and the program, confirmed by review",
+     "the checking program and Python"
+    ],
+    "methods": [],
+    "combines": [],
+    "source": {
+     "label": "RLT-QEC-002a, sections 4 and 8",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002a.md"
+    }
+   },
+   {
+    "id": "P4",
+    "status": "REVIEWED_ARGUMENT",
+    "text": "8 ≤ d_X ≤ 10",
+    "bound": "interval",
+    "basis": "P2 and P3 together. It takes the weaker of their two statuses.",
+    "trusts": [
+     "everything that P2 and P3 trust"
+    ],
+    "methods": [],
+    "combines": [
+     "P2",
+     "P3"
+    ],
+    "source": {
+     "label": "RLT-QEC-002b, section 8",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
+   },
+   {
+    "id": "P5",
+    "status": "REPORTED_BY_SOURCE",
+    "text": "The upstream project states the lower bound 8 as a Lean theorem, base_logical_floor.",
+    "bound": "lower",
+    "basis": "Read in the source. We have not rebuilt it or listed its axioms.",
+    "trusts": [
+     "the upstream report"
+    ],
+    "methods": [],
+    "combines": [],
+    "source": {
+     "label": "RLT-QEC-002b, sections 8 and 12",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
+   }
+  ],
+  "execution": [
+   {
+    "id": "E1",
+    "status": "PASS",
+    "text": "Two search routes gave the same 46 cycles. The builder reproduced its files. Both checkers accepted, and the tests passed.",
+    "basis": "An execution audit of 2026-11-25, run in ChatGPT's environment, apart from the development runs. The checking program was tightened afterwards. Both reproductions at the linked commit passed again in a developer run on 2026-12-23.",
+    "kind": "program",
+    "source": {
+     "label": "RLT-QEC-002b, section 13",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
+   }
+  ],
+  "observation": []
+ },
+ "empty": {
+  "observation": "No device, qubit or error rate was measured for this record."
+ },
+ "contradictions": [],
+ "open": [
+  "The exact value of d_X. It is 8, 9 or 10, and this record does not say which.",
+  "The second sector, called Z, and so the distance of the 90-qubit code. The code distance is the smaller of d_X and d_Z.",
+  "The 360-qubit code built from this one. No hardware result exists here for either code.",
+  "A proof checked by the RLT kernel.",
+  "Obligations O-1 to O-8 of the research plan. They include a rebuild of the Lean theorem and a list of its axioms."
+ ],
+ "identity": {
+  "commit": "6514e29a59e2805b7feded176763318afe05b1d5",
+  "manifests": [
+   {
+    "folder": "research/qec-002a",
+    "sha256": "839cb14e5a04a5f12b7adc2ea4829b5fe7a013c57102c6fd7a2837befc3ff8dd"
+   },
+   {
+    "folder": "research/qec-002b",
+    "sha256": "edbef6f89ff2e4fb2cd4bbf5b61fc4d81bc75016d685d1e61d90251eee64273d"
+   }
+  ]
+ },
+ "links": [
+  {
+   "label": "Reports and programs",
+   "url": "https://github.com/thinkthoughts/rlt/tree/6514e29a59e2805b7feded176763318afe05b1d5/research"
+  },
+  {
+   "label": "Upstream Lean source",
+   "url": "https://github.com/QECLean/bb-distance-lean/tree/a83cafad4d041427af4ddb54085493d3f9dd02d2"
+  }
+ ],
+ "credit": "The construction and the Lean theorem are the work of the QECLean bb-distance-lean project. Dan Hawkley directed the RLT study of it. No endorsement by the upstream authors is implied."
+}
