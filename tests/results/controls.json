@@ -1,0 +1,98 @@
+{
+ "candidate": "cf93c057d04cb21d772419d7602ae49311e3266c",
+ "date": "2026-12-23",
+ "verdict": "PASS",
+ "kind": "developer run",
+ "browser": "159.0.8154.112",
+ "shipped": {
+  "index.html": "4784c94cf9a90b315fbaab23e5d081831d1bea01caa319d8b6d55302b9f23ddc",
+  "record.js": "f1fd85052807b138cc523c96de8832b388971c960578002ff6cbf711fa94068e",
+  "style.css": "bca6159607061ffbcecf99e65954c238401e0759587cae93d9ca30bb9f186b50",
+  "records/index.json": "936a6bca889f6c4f39e6371ee704ff3fc3036314ab58e65137ef2f4e10f00519",
+  "records/rlt-qec-002.json": "f4d41e9370b00638cfa8db7449871d0d3d6db497b31b9b03a49f25d1cad3e7ad"
+ },
+ "controls": {
+  "I1": {
+   "result": "PASS",
+   "note": "both files identical"
+  },
+  "I2": {
+   "result": "PASS",
+   "note": "12 files, and one manifest rewritten to match its altered file"
+  },
+  "I3": {
+   "result": "PASS",
+   "note": "24 altered tables"
+  },
+  "I4": {
+   "result": "PASS"
+  },
+  "I5": {
+   "result": "PASS",
+   "note": "PASS  checker: ACCEPT: 46 witnesses with d2 c = u for every census mask; rank d2 = 41, rank d1 = 41 (certified both ways); k = 8, 256 homology classes; nonvacuity witness verified (cycle of weight 10 outside im d2, so d_X <= 10); d1 d2 = 0; | source comparisons SKIPPED, no upstream checkout given"
+  },
+  "L1": {
+   "result": "PASS"
+  },
+  "L2": {
+   "result": "PASS",
+   "note": "8 cases"
+  },
+  "L3": {
+   "result": "PASS",
+   "note": "6 cases, 2 readable counterparts"
+  },
+  "L4": {
+   "result": "PASS",
+   "note": "5 fields, each empty and each missing"
+  },
+  "L5": {
+   "result": "PASS"
+  },
+  "L6": {
+   "result": "PASS"
+  },
+  "L7": {
+   "result": "PASS",
+   "note": "6 cases"
+  },
+  "L8": {
+   "result": "PASS"
+  },
+  "L9": {
+   "result": "PASS"
+  },
+  "P1": {
+   "result": "PASS"
+  },
+  "P2": {
+   "result": "PASS"
+  },
+  "P3": {
+   "result": "PASS"
+  },
+  "P4": {
+   "result": "PASS",
+   "note": "320, 390 and 1280, all details open"
+  },
+  "P5": {
+   "result": "PASS"
+  },
+  "P6": {
+   "result": "PASS",
+   "note": "4 links opened signed out on 2026-12-23, recorded in links-opened.json"
+  },
+  "U1": {
+   "result": "PASS",
+   "note": "heading, motto, both paragraphs and footer"
+  },
+  "U2": {
+   "result": "PASS",
+   "note": "10 branches at their recorded commits"
+  },
+  "U3": {
+   "result": "PASS",
+   "note": "22 checks on a private nginx"
+  }
+ }
+}
