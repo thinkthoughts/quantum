@@ -1,0 +1,99 @@
+{
+ "id": "QSN-001",
+ "registered": "2026-12-23",
+ "state": "for review",
+ "controls": {
+  "I1": {
+   "case": "rebuild from the pin",
+   "required": "byte-identical to the committed record"
+  },
+  "I2": {
+   "case": "one byte changed in any file named by either manifest",
+   "required": "builder refuses"
+  },
+  "I3": {
+   "case": "a level in the pinned table changed from R to V, or a table row missing",
+   "required": "builder refuses"
+  },
+  "I4": {
+   "case": "a status edited in the record file",
+   "required": "rebuild check fails, and the page shows no status"
+  },
+  "I5": {
+   "case": "both `reproduce.sh` scripts at the pin",
+   "required": "exit 0 with the registered counts: 46 masks, ranks 41 and 41, k = 8, weight 10"
+  },
+  "L1": {
+   "case": "the page as a whole",
+   "required": "four lanes in fixed order, each with its own status words; no overall verdict or count across lanes"
+  },
+  "L2": {
+   "case": "an execution status in the proof lane, or a proof status in the execution lane",
+   "required": "record unreadable, no status shown"
+  },
+  "L3": {
+   "case": "a simulator, or an execution record, offered as `OBSERVED`",
+   "required": "record unreadable"
+  },
+  "L4": {
+   "case": "`OBSERVED` without device, date, raw-data digest, analysis or uncertainty, each tried alone",
+   "required": "record unreadable"
+  },
+  "L5": {
+   "case": "a proof that uses `native_decide`, without the compiler in its trust list",
+   "required": "record unreadable"
+  },
+  "L6": {
+   "case": "an execution that contradicts a proof, like Velvet C16",
+   "required": "both statuses shown unchanged, with the contradiction stated beside each"
+  },
+  "L7": {
+   "case": "an empty lane; a lane left out",
+   "required": "shown as `NONE_RECORDED`; unreadable"
+  },
+  "L8": {
+   "case": "`d_X ≥ 8`",
+   "required": "shown as `REVIEWED_ARGUMENT`; the interval carries its weaker status"
+  },
+  "L9": {
+   "case": "the words \"distance 10\", \"distance 8\", \"exact\" or \"verified on hardware\"",
+   "required": "absent from the page"
+  },
+  "P1": {
+   "case": "open and read the page",
+   "required": "requests go to its own origin only; storage and cookies stay empty"
+  },
+  "P2": {
+   "case": "injected script; HTML in a text field",
+   "required": "blocked; shown as text"
+  },
+  "P3": {
+   "case": "record absent, altered, or JavaScript off",
+   "required": "no status shown"
+  },
+  "P4": {
+   "case": "widths 320, 390 and 1280",
+   "required": "no sideways scrolling; lanes readable in order; contrast at least 4.5:1; reachable by keyboard"
+  },
+  "P5": {
+   "case": "each status word",
+   "required": "explained in one sentence on the page"
+  },
+  "P6": {
+   "case": "source links",
+   "required": "open signed out, at the pinned commit"
+  },
+  "U1": {
+   "case": "heading, motto and footer of the present page",
+   "required": "unchanged text"
+  },
+  "U2": {
+   "case": "sister.now, RLT, RLT-RV, Studio and all accepted evidence",
+   "required": "unchanged"
+  },
+  "U3": {
+   "case": "rehearsed rollback on a private server",
+   "required": "restores the 779-byte page exactly"
+  }
+ }
+}
