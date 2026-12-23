@@ -56,8 +56,8 @@
    "required": "shown as `REVIEWED_ARGUMENT`; the interval carries its weaker status"
   },
   "L9": {
-   "case": "the words \"distance 10\", \"distance 8\", \"exact\" or \"verified on hardware\"",
-   "required": "absent from the page"
+   "case": "wording that claims more: a stated code distance, an exact minimum, or a hardware result",
+   "required": "appears only in the list of open questions"
   },
   "P1": {
    "case": "open and read the page",

@@ -85,7 +85,7 @@ A control that did not run makes the result INCOMPLETE. Ids are in [controls.jso
 | L6 | an execution that contradicts a proof, like Velvet C16 | both statuses shown unchanged, with the contradiction stated beside each |
 | L7 | an empty lane; a lane left out | shown as `NONE_RECORDED`; unreadable |
 | L8 | `d_X ≥ 8` | shown as `REVIEWED_ARGUMENT`; the interval carries its weaker status |
-| L9 | the words "distance 10", "distance 8", "exact" or "verified on hardware" | absent from the page |
+| L9 | wording that claims more: a stated code distance, an exact minimum, or a hardware result | appears only in the list of open questions |
 
 ### Privacy and presentation
 
