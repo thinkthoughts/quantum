@@ -1,6 +1,6 @@
 # QSN-001: review page
 
-**Developer result 2026-12-23: 23 of 23 registered controls PASS. Not deployed. Awaiting Dan's review.**
+**Developer result 2026-12-23: 23 of 23 registered controls PASS.** Dan approved the wording and evidence lanes in principle on 2026-12-23. **Merging and deployment are held until an independent review.**
 
 ## What to look at
 
@@ -26,6 +26,19 @@
 | P5 the upstream Lean theorem | Proof | `REPORTED_BY_SOURCE` |
 | E1 searches, checkers and tests | Execution | `PASS` |
 | none | Observation | `NONE_RECORDED` |
+
+## Independent review
+
+By a person or session that did not build this page. No server is needed.
+
+1. Note the commit you review: `git rev-parse HEAD`.
+2. Run the rebuild above, and both `reproduce.sh` scripts in `../rlt/research/qec-002a` and `qec-002b` with `bash`.
+3. For each statement P1 to P5, open the linked section and check the level in its table: `V` is `CERTIFICATE_CHECKED`, `R` is `REVIEWED_ARGUMENT`, `K (Lean), reported` is `REPORTED_BY_SOURCE`.
+4. Read every sentence against its source. Status words are copied by a program; the sentences were written by the developer, and no test can judge them.
+5. Check that nothing suggests a code distance, an exact minimum or a measurement outside the open questions.
+6. Optional: `python3 tests/controls.py --source ../rlt --kept DIR` (its header lists what it needs).
+
+Record commit, date, reviewer, what was run, and either ACCEPT or the changes requested.
 
 ## Evidence
 
