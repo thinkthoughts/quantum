@@ -34,7 +34,11 @@ Registered here, unresolved on purpose. This record uses none of the four.
 | **T3** | `OBSERVED` needs five filled-in details here. RLT-RV-008 asks for independent inspection of the raw data and an independent recomputation, with measurer, specimen, calibration and conditions | take over 008's grades? |
 | **T4** | `REPORTED_BY_SOURCE` serves two lanes. 008 calls a reported measurement `MEASUREMENT_REPORTED` | use 008's word in the observation lane? |
 
-**Gate:** no second record and no observation until Dan has settled T1 to T4 against the pins `ae3a71b0374bf987f66d84e61c463893a068e43d` (007B) and `43d62b1f47a010e211741a99872182251edf5b2d` (008). Controls G1 and D2 hold this in the page.
+**Gate:** no second record and no observation until Dan has settled T1 to T4 against the pins `ae3a71b0374bf987f66d84e61c463893a068e43d` (007B) and `43d62b1f47a010e211741a99872182251edf5b2d` (008). The page refuses a second record (G1), and the builder writes an empty observation lane.
+
+## Amendments
+
+1. **Before any code, 2026-12-24.** D2 first asked that a record with an observation be unreadable. The registered controls L3 and L4 need a complete test observation to be readable, or their refusals would prove nothing. D2 now asks that the words about absence disappear beside an observation.
 
 ## Outside
 

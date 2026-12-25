@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the 23 QSN-001 controls. Needs git, bash, Python 3.10+, the playwright package, Chrome or Chromium, and nginx for U3.
+"""Run the 23 QSN-001 controls and the 15 of correction 001. Needs git, bash, Python 3.10+, the playwright package, Chrome or Chromium, and nginx for U3.
 
     python3 tests/controls.py --source RLT_CLONE --kept DIR [--browser PATH] [--site DIR] [--only ID,ID] [--out FILE]
 
@@ -10,6 +10,7 @@ import argparse, copy, hashlib, http.server, importlib.util, json, re, shutil, s
 from functools import partial
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -262,7 +263,7 @@ def P5():
 @control
 def P6():
     with Site() as s: s.open(); links = sorted({e.get_attribute("href") for e in s.page.locator("#record a").all()})
-    ours = [u for u in links if u.startswith(B.REPO)]; assert len(links) == len(ours) + 1 and B.UPSTREAM in links and all(re.search(r"/(blob|tree)/[0-9a-f]{40}(/|$)", u) for u in links)
+    ours = [u for u in links if u.startswith(B.REPO)]; review = getattr(B, "REVIEW", None); assert len(links) == len(ours) + 1 + bool(review) and B.UPSTREAM in links and (not review or review in links) and all(re.search(r"/(blob|tree)/[0-9a-f]{40}(/|$)", u) for u in links)
     for u in ours:
         path = u.split(B.COMMIT + "/")[1]; assert subprocess.run(["git", "-C", A.source, "cat-file", "-e", f"{B.COMMIT}:{path}"]).returncode == 0, path
     seen = json.loads((HERE / "links-opened.json").read_text()); assert set(links) == set(seen["links"]) and all(v == "opened" for v in seen["links"].values()), "links changed since they were last opened"
@@ -293,14 +294,154 @@ def U3():
     return f"{r.stdout.count('ok    ')} checks on a private nginx"
 
 
-roster = json.loads((HERE / "controls.json").read_text())["controls"]; assert set(CONTROLS) == set(roster), set(CONTROLS) ^ set(roster)
+# ---- correction 001
+NEW = json.loads((HERE / "correction-001.json").read_text())
+statements = lambda r: [s for l in r["lanes"].values() for s in l]
+
+
+def cited(s):
+    """The text of the sections that a statement's link names, read at the commit in the link."""
+    repo, commit, path = re.fullmatch(r"https://github\.com/thinkthoughts/([a-z-]+)/blob/([0-9a-f]{40})/(.+)", s["source"]["url"]).groups()
+    t = subprocess.run(["git", "-C", {"rlt": A.source, "quantum": str(HERE.parent)}[repo], "show", f"{commit}:{path}"], capture_output=True, check=True).stdout.decode()
+    parts = {m[1]: m[2] for m in re.finditer(r"^## ((?:\d+)|(?:[^\n]+))(?:\. [^\n]*)?\n(.*?)(?=^## |\Z)", t, re.M | re.S)}; label = s["source"]["label"]
+    names = re.findall(r"\d+", label.split("section")[1]) if "section" in label else [label.split(": ", 1)[1]]
+    return "\n".join(parts[n] for n in names)
+
+
+@control
+def S1():
+    have = {s["id"]: s for s in statements(RECORD)}; assert set(have) == set(NEW["sources"]), set(have) ^ set(NEW["sources"]); missing = []
+    for i, rows in NEW["sources"].items():
+        lines = cited(have[i]).splitlines(); missing += [(i, need[0]) for need in rows if not any(all(x in l for x in need) for l in lines)]
+    assert not missing, missing
+    return f"{sum(map(len, NEW['sources'].values()))} texts found for {len(have)} statements"
+
+
+@control
+def S2():
+    n = 0
+    for i, (doc, sections, rows) in B.CITES.items():
+        t = FILES[doc].decode()
+        for row in rows:
+            line = next(l for l in t.splitlines() if l.startswith(row)); gone = t.replace(line + "\n", ""); moved = gone + "\n## 99. Elsewhere\n\n" + line + "\n"
+            for x in (gone, moved):
+                try: B.outputs(dict(FILES, **{doc: x.encode()}))
+                except B.Refused: n += 1
+                else: raise AssertionError(f"{i}: accepted without {row!r} in its sections")
+        for other in [(B.A if doc == B.B else B.B, sections, rows), (doc, (3,), rows)]:
+            keep = B.CITES[i]; B.CITES[i] = other
+            try: refused(FILES, "is not in section")
+            finally: B.CITES[i] = keep
+            n += 1
+    return f"{n} cases"
+
+
+@control
+def S3():
+    want = {"P1": "V", "P2": "V", "P3": "R", "P4": "R", "P5": "K (Lean), reported", "P6": "V"}
+    with Site() as s:
+        s.open()
+        for i, l in want.items(): assert f"Level in the source\n{l}\n" in s.row(i).inner_text() + "\n", (i, s.row(i).inner_text())
+    for i, l in [("P1", "R"), ("P3", "V"), ("P5", "V"), ("P2", "")]: unreadable(with_record(lambda r: find(r, i).update(level=l)))
+    unreadable(with_record(lambda r: find(r, "P3").update(status="CERTIFICATE_CHECKED")))
+    return "6 levels, 5 refused pairs"
+
+
+@control
+def S4():
+    runs = RECORD["lanes"]["execution"]; urls = [s["source"]["url"] + s["source"]["label"] for s in runs]; assert len(set(urls)) == len(runs) > 1, "executions share a source"
+    for s in runs:
+        ids = re.findall(r"\b[0-9a-f]{7}\b", s["basis"]); t = cited(s) if s["id"] != "E3" else subprocess.run(["git", "-C", str(HERE.parent), "show", s["source"]["url"].split("/blob/")[1].replace("/", ":", 1)], capture_output=True, text=True, check=True).stdout
+        assert ids and all(x in t for x in ids), (s["id"], ids)
+
+
+@control
+def S5():
+    for o in RECORD["open"]:
+        if re.search(r"d_X", o) and re.search(r"\b(8|9|10)\b", o): assert re.search(r"\bP4\b", o), o
+
+
+@control
+def S6():
+    t, c = RECORD["text_origin"], RECORD["credit"]; assert "copied" not in t and "translated" in t and "assigned" in t, t
+    assert re.search(r"Claude[^.]*wrote", c) and re.search(r"ChatGPT[^.]*audit", c), c
+
+
+NOTE = "No physical observation is recorded on this site yet."
+MOTTO = "Specific observations of quantum relationships"
+
+
+@control
+def D1():
+    broken = lambda d: (d / "records/index.json").write_text("{")
+    for k in (dict(), dict(java_script_enabled=False), dict(edit=broken)):
+        with Site(**k) as s:
+            s.page.goto(s.url); s.page.wait_for_timeout(400); assert s.page.inner_text("h2 >> nth=0") == MOTTO + "."
+            n = s.page.locator("#direction"); assert n.is_visible(); t = n.inner_text(); assert MOTTO in t and "direction" in t and NOTE in t, t
+            assert s.page.evaluate("()=>{const m=document.querySelector('main');return m.firstElementChild.id==='direction'&&m.previousElementSibling.textContent.includes('Resist illiteracy')}")
+    return "3 states"
+
+
+@control
+def D2():
+    with with_record(add_obs()) as s: t = s.open(); assert UNREADABLE not in t and "OBSERVED" in t and NOTE not in t
+
+
+@control
+def V1():
+    for width in (320, 390, 1280):
+        with Site(viewport={"width": width, "height": 800}) as s:
+            s.open(); s.page.evaluate("document.querySelectorAll('details').forEach(e=>e.open=true);document.body.style.fontSize='200%'"); w = s.page.evaluate("document.documentElement.scrollWidth"); assert w <= width, (width, w)
+
+
+@control
+def V2():
+    for width in (320, 390, 1280):
+        with Site(viewport={"width": width, "height": 800}) as s:
+            s.open(); low = s.page.evaluate("[...document.querySelectorAll('a,summary')].map(e=>[e.textContent,e.getBoundingClientRect().height]).filter(x=>x[1]<24)"); assert not low, (width, low[:3])
+
+
+@control
+def V3():
+    with Site() as s:
+        s.open(); c = s.row("C1").inner_text(); assert "A cycle is" in c and "A boundary is" in c, c
+        k = s.row("P6").inner_text(); assert "90 − 41 − 41 = 8" in k and "k is" in k and "Kind\nEquality" in k, k; assert "rank" not in s.row("P1").inner_text()
+
+
+@control
+def V4():
+    with Site() as s:
+        s.open(); assert "Rests on\nP1\n" in s.row("P3").inner_text() and "Rests on\nP2, P3\n" in s.row("P4").inner_text()
+    for i, c in [("P1", ["P3"]), ("P3", ["P3"]), ("P3", ["P9"]), ("P3", ["E1"]), ("P2", ["P3"])]: unreadable(with_record(lambda r: find(r, i).update(combines=c)))
+    return "5 refused"
+
+
+@control
+def V5():
+    for i in ("P2", "P3", "P6"): assert any("written" in t and "argument" in t for t in find(RECORD, i)["trusts"]), i
+
+
+@control
+def G1():
+    def edit(d): f = d / "records/index.json"; x = json.loads(f.read_text()); x["records"] *= 2; f.write_text(json.dumps(x))
+    unreadable(Site(edit))
+
+
+@control
+def W1():
+    d = Path(tempfile.mkdtemp()); c = d / "copy"; shutil.copytree(SITE, c, ignore=shutil.ignore_patterns(".git", "__pycache__")); shutil.copytree(HERE, c / "tests", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__")); files = lambda: {str(f.relative_to(c)) for f in c.rglob("*")}
+    before = files(); r = subprocess.run([sys.executable, str(c / "tests/controls.py"), "--source", str(Path(A.source).resolve()), "--only", "I1"], capture_output=True, text=True); left = files() - before; shutil.rmtree(d)
+    assert re.search(r"^I1 +PASS", r.stdout, re.M), r.stdout + r.stderr[-300:]; assert not left, left
+
+
+roster = json.loads((HERE / "controls.json").read_text())["controls"] | NEW["controls"]; assert set(CONTROLS) == set(roster), set(CONTROLS) ^ set(roster)
 rows = {}
 with sync_playwright() as pw:
     BROWSER = pw.chromium.launch(**({"executable_path": A.browser} if A.browser else {})); version = BROWSER.version
     for i in roster:
         if A.only and i not in A.only.split(","): rows[i] = {"result": "NOT_RUN"}; continue
         try: note = CONTROLS[i](); rows[i] = {"result": "PASS", **({"note": note} if note else {})}
-        except Exception as e: rows[i] = {"result": "FAIL", "note": f"{type(e).__name__}: {e}"[:500]}
+        except (Exception, StopIteration) as e: rows[i] = {"result": "FAIL", "note": f"{type(e).__name__}: {e}"[:500]}
         print(f"{i:4}{rows[i]['result']:8}{'' if rows[i]['result'] == 'PASS' else rows[i].get('note', '')}")
     BROWSER.close()
 r = [v["result"] for v in rows.values()]; verdict = "FAIL" if "FAIL" in r else "INCOMPLETE" if "NOT_RUN" in r else "PASS"

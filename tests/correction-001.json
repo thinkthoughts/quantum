@@ -21,7 +21,7 @@
   "S5": {"case": "an open question that gives values of d_X", "required": "names the statement that they come from"},
   "S6": {"case": "the text about status words and the credit", "required": "says which words are translated and which were assigned; names the AI tools and what each did"},
   "D1": {"case": "the motto, with the page complete, with JavaScript off, and with an unreadable record", "required": "motto unchanged; directly after the heading block, a sentence calls it a direction of research and says that no physical observation is recorded"},
-  "D2": {"case": "that sentence while a record holds an observation", "required": "record unreadable, so the two can never contradict each other"},
+  "D2": {"case": "that sentence beside a record that holds an observation", "required": "the words that no observation is recorded are gone, so the two never contradict each other"},
   "V1": {"case": "widths 320, 390 and 1280 with text at 200%, all details open", "required": "no sideways scrolling"},
   "V2": {"case": "every link and summary at those widths", "required": "at least 24 pixels high"},
   "V3": {"case": "the words cycle, boundary and k", "required": "explained in the text; the ranks and k are marked as an equality"},
