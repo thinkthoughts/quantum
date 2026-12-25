@@ -1,59 +1,62 @@
-# QSN-001: review page
+# QSN-001: review page, correction 001
 
-**Developer result 2026-12-23: 23 of 23 registered controls PASS.** Dan approved the wording and evidence lanes in principle on 2026-12-23. **Merging and deployment are held until an independent review.**
+**Developer result 2026-12-24: 38 of 38 controls PASS,** the 23 registered ones and 15 new ones. **Awaiting review. Merging and deployment are held.**
 
-## What to look at
+| Pin | |
+|---|---|
+| **Corrected candidate** | `75dcf0f82feb3740d628153ded9184092e1915cf` |
+| Previous candidate, unchanged | `fff30fb1c7fadd975c863e310f0b21c4fb07b080`, with its own [review page](https://github.com/thinkthoughts/quantum/blob/fff30fb1c7fadd975c863e310f0b21c4fb07b080/docs/QSN-001-REVIEW.md) |
+| Review, and Dan's decision on it | [review](https://github.com/thinkthoughts/quantum/blob/86c651c89b1ed51b85685be79fd5cad21de708e3/reviews/QSN-001/REVIEW.md), [decision](https://github.com/thinkthoughts/quantum/blob/c9b65398d98b642d69d27ffde961c55f1ed23c12/reviews/QSN-001/ACCEPTANCE.md) |
+| Registration of this correction | [correction 001](QSN-001-CORRECTION-001.md), committed before the code at `4b874ca` |
+| Source of the record, RLT | `6514e29a59e2805b7feded176763318afe05b1d5`, the same as before |
 
-1. **Wording and lane of each statement.** Open the page locally:
-   ```bash
-   git clone -b qsn-001-candidate https://github.com/thinkthoughts/quantum && cd quantum
-   python3 -m http.server 8000 --bind 127.0.0.1      # then open http://127.0.0.1:8000
-   ```
-2. **The record is rebuilt from its source:**
-   ```bash
-   git clone https://github.com/thinkthoughts/rlt ../rlt
-   python3 -I tools/build_record.py --source ../rlt --check      # ends with RECORD_CHECK=MATCH
-   ```
-3. Read it once on a phone and once on a desktop.
+The commit after the candidate adds only this page and the results.
 
-| Statement | Lane | Status |
+## Who should review
+
+**Somebody other than the session that wrote this correction.** That session also wrote the review of the first version, so it knows both sides and would be checking its own work. Dan can review it, or a fresh session, with the shared AI authorship recorded as before.
+
+## What changed
+
+| | Before | Now |
 |---|---|---|
-| C1 the 90-qubit complex, X sector | Convention | `STATED` |
-| P1 46 listed cycles are boundaries; ranks 41 and 41; k = 8 | Proof | `CERTIFICATE_CHECKED` |
-| P2 d_X ≤ 10 | Proof | `CERTIFICATE_CHECKED` |
-| P3 d_X ≥ 8 | Proof | `REVIEWED_ARGUMENT` |
-| P4 8 ≤ d_X ≤ 10 | Proof | `REVIEWED_ARGUMENT`, the weaker of the two |
-| P5 the upstream Lean theorem | Proof | `REPORTED_BY_SOURCE` |
-| E1 searches, checkers and tests | Execution | `PASS` |
-| none | Observation | `NONE_RECORDED` |
+| R1 | P3 linked to 002a | 002b, sections 7 and 8 |
+| R2 | one execution for two audits | E1 for `790d45d`, E2 for `444844c`, and E3 for the later replay, each with its source |
+| R3 | "Status words are copied" | "translated"; each proof statement shows the level in its source |
+| R4 | "It is 8, 9 or 10" | "P4 leaves 8, 9 and 10" |
+| R5 | AI work undisclosed | the credit names Claude and ChatGPT with what each did |
+| Motto | above an empty observation lane, unexplained | same words, followed by: "names the direction of this research. No physical observation is recorded on this site yet." |
+| Readability | | cycle, boundary and k explained; ranks and k are their own statement, P6; "Rests on" is shown; higher links; large text wraps |
 
-## Independent review
+**Every earlier statement keeps its status, and the source pins are the same.** P6 holds what P1 said about ranks and k, at the same level.
 
-By a person or session that did not build this page. No server is needed.
+## Review
 
-1. Note the commit you review: `git rev-parse HEAD`.
-2. Run the rebuild above, and both `reproduce.sh` scripts in `../rlt/research/qec-002a` and `qec-002b` with `bash`.
-3. For each statement P1 to P5, open the linked section and check the level in its table: `V` is `CERTIFICATE_CHECKED`, `R` is `REVIEWED_ARGUMENT`, `K (Lean), reported` is `REPORTED_BY_SOURCE`.
-4. Read every sentence against its source. Status words are copied by a program; the sentences were written by the developer, and no test can judge them.
-5. Check that nothing suggests a code distance, an exact minimum or a measurement outside the open questions.
-6. Optional: `python3 tests/controls.py --source ../rlt --kept DIR` (its header lists what it needs).
+1. `git clone https://github.com/thinkthoughts/quantum && cd quantum && git checkout 75dcf0f82feb3740d628153ded9184092e1915cf`
+2. `git clone https://github.com/thinkthoughts/rlt ../rlt`, then `python3 -I tools/build_record.py --source ../rlt --check` ends with `RECORD_CHECK=MATCH`.
+3. Open the page with `python3 -m http.server 8000 --bind 127.0.0.1`, on a desktop and if possible on a real phone.
+4. For each statement, open its link and compare. New or changed sentences: C1, P1, P2, P3, P6, E1 to E3, the credit, "About this text", the first open question, and the note under the motto.
+5. Optional: `python3 tests/controls.py --source ../rlt --kept DIR`. Its header lists what it needs.
+
+The first review's `sources.py` knows only the old statements and stops at P6. Control S1 does its work now.
 
 Record commit, date, reviewer, what was run, and either ACCEPT or the changes requested.
 
 ## Evidence
 
-- [Control results](../tests/results/controls.json), with browser version and file digests.
-- 26 altered copies of the page and builder were all caught (`tests/bite.py`).
-- The deployment and its rollback were rehearsed on a private nginx. The rollback restored the 779-byte page exactly.
-- The page live today is commit `64da582a3285b129c00a459c67b441b646552c26` of this branch, SHA-256 `92dd7da2…ef1b`.
+- [Controls on the candidate](../tests/results/correction-001.json), and [the same controls on the old candidate](../tests/results/correction-001-on-fff30fb.json): 23 old ones pass there, and 12 of the 15 new ones fail, among them those for R1 to R5. D2, G1 and W1 pass there too. D2 had nothing to contradict, and W1's fix is in the control program.
+- [46 of 46 altered copies caught](../tests/results/correction-001-altered-copies.txt). They include R1 to R5 put back.
+- Both QEC-002 reproductions passed again, with the upstream source.
+- **Three amendments** are in the registration. One replaced a control that clashed with L3 and L4, one corrected a wrong expectation, and one sharpened two tests that the new level rule had blunted.
 
 ## Limits
 
-- Chrome only. The phone view is emulated.
-- The page can refuse a record that breaks the lane rules. It cannot tell whether a truthful-looking record is true: a simulation labelled as a named device, with invented data, would pass the format. The builder and your review guard against that.
-- The source comparisons inside the two reproductions were skipped here, because no upstream checkout was supplied. The November audit ran them.
-- The same developer wrote the page and its tests.
+- One session wrote the review, the correction and its controls.
+- S1 finds registered text in the linked sections. Whether a sentence says the same as its source still takes a reader.
+- Chromium only, with emulated phones.
+- **Open before any further record:** the terminology questions [T1 to T4](QSN-001-CORRECTION-001.md#terminology-to-align-before-another-record).
+- Open in the mathematics, as before: exact d_X, the Z sector, the code distance, the Lean rebuild, O-1 to O-8.
 
 ## Before a deployment
 
-Needs a separate approval, the web root of quantum.sister.now on the server, and free disk space ([RLT-OPS-001](https://github.com/thinkthoughts/rlt/blob/rlt-priority-register-001/plans/RLT-OPS-001-WORKSPACE-LIFECYCLE.md)). `tools/deploy.py plan` shows the changes without making any.
+Needs a separate approval, the web root on the server, and free disk space. `tools/deploy.py` is unchanged.

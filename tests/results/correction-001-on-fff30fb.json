@@ -1,4 +1,7 @@
 {
+ "site": "fff30fb1c7fadd975c863e310f0b21c4fb07b080",
+ "controls_at": "4b874ca plus the control code, before any page or builder change",
+ "date": "2026-12-24",
  "verdict": "FAIL",
  "kind": "developer run",
  "browser": "159.0.8154.112",

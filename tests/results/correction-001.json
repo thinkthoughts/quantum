@@ -1,0 +1,148 @@
+{
+ "candidate": "75dcf0f82feb3740d628153ded9184092e1915cf",
+ "date": "2026-12-24",
+ "verdict": "PASS",
+ "kind": "developer run",
+ "browser": "159.0.8154.112",
+ "shipped": {
+  "index.html": "211f4545f2fb0e446bc7a38d5c8acd9084699edcd2b5263fb3b9bb3f8e7d8dbb",
+  "record.js": "8b2d6a41bebe882ebf2c814e7a1d2f7a8f871a335fca703963156e8e637d55fe",
+  "style.css": "b75384ddbcc3a7d29faf76e18f87d9ae9cac87289f107bdcbe858f967bab7cbc",
+  "records/index.json": "150aba60135de78366a9fc79c378bc5ec0d21cf04168e473a4252908e5336ab2",
+  "records/rlt-qec-002.json": "96420a659ae0346fc2e6d9bbc87f00064f60bf9af75ef03e7b70b9987ccb35aa"
+ },
+ "controls": {
+  "I1": {
+   "result": "PASS",
+   "note": "both files identical"
+  },
+  "I2": {
+   "result": "PASS",
+   "note": "12 files, and one manifest rewritten to match its altered file"
+  },
+  "I3": {
+   "result": "PASS",
+   "note": "24 altered tables"
+  },
+  "I4": {
+   "result": "PASS"
+  },
+  "I5": {
+   "result": "PASS",
+   "note": "PASS  checker: ACCEPT: 46 witnesses with d2 c = u for every census mask; rank d2 = 41, rank d1 = 41 (certified both ways); k = 8, 256 homology classes; nonvacuity witness verified (cycle of weight 10 outside im d2, so d_X <= 10); d1 d2 = 0; | source comparisons SKIPPED, no upstream checkout given"
+  },
+  "L1": {
+   "result": "PASS"
+  },
+  "L2": {
+   "result": "PASS",
+   "note": "8 cases"
+  },
+  "L3": {
+   "result": "PASS",
+   "note": "6 cases, 2 readable counterparts"
+  },
+  "L4": {
+   "result": "PASS",
+   "note": "5 fields, each empty and each missing"
+  },
+  "L5": {
+   "result": "PASS"
+  },
+  "L6": {
+   "result": "PASS"
+  },
+  "L7": {
+   "result": "PASS",
+   "note": "6 cases"
+  },
+  "L8": {
+   "result": "PASS"
+  },
+  "L9": {
+   "result": "PASS"
+  },
+  "P1": {
+   "result": "PASS"
+  },
+  "P2": {
+   "result": "PASS"
+  },
+  "P3": {
+   "result": "PASS"
+  },
+  "P4": {
+   "result": "PASS",
+   "note": "320, 390 and 1280, all details open"
+  },
+  "P5": {
+   "result": "PASS"
+  },
+  "P6": {
+   "result": "PASS",
+   "note": "5 links opened signed out on 2026-12-24, recorded in links-opened.json"
+  },
+  "U1": {
+   "result": "PASS",
+   "note": "heading, motto, both paragraphs and footer"
+  },
+  "U2": {
+   "result": "PASS",
+   "note": "10 branches at their recorded commits"
+  },
+  "U3": {
+   "result": "PASS",
+   "note": "22 checks on a private nginx"
+  },
+  "S1": {
+   "result": "PASS",
+   "note": "23 texts found for 10 statements"
+  },
+  "S2": {
+   "result": "PASS",
+   "note": "56 cases"
+  },
+  "S3": {
+   "result": "PASS",
+   "note": "6 levels, 5 refused pairs"
+  },
+  "S4": {
+   "result": "PASS"
+  },
+  "S5": {
+   "result": "PASS"
+  },
+  "S6": {
+   "result": "PASS"
+  },
+  "D1": {
+   "result": "PASS",
+   "note": "3 states"
+  },
+  "D2": {
+   "result": "PASS"
+  },
+  "V1": {
+   "result": "PASS"
+  },
+  "V2": {
+   "result": "PASS"
+  },
+  "V3": {
+   "result": "PASS"
+  },
+  "V4": {
+   "result": "PASS",
+   "note": "5 refused"
+  },
+  "V5": {
+   "result": "PASS"
+  },
+  "G1": {
+   "result": "PASS"
+  },
+  "W1": {
+   "result": "PASS"
+  }
+ }
+}

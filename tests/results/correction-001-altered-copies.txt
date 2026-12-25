@@ -1,0 +1,48 @@
+caught  lanes in another order (L1): AssertionError: 
+caught  an overall result is shown (L1): AssertionError: a result outside the lanes
+caught  any status in any lane (L2): AssertionError: a status was shown
+caught  a simulator may observe (L3): AssertionError: a status was shown
+caught  a simulator named as the device (L3): AssertionError: a status was shown
+caught  no uncertainty needed (L4): AssertionError: a status was shown
+caught  no raw data needed (L4): AssertionError: a status was shown
+caught  compiler trust left out (L5): AssertionError: a status was shown
+caught  contradiction hidden (L6): AssertionError: 
+caught  a lane may be missing (L7): AssertionError: a status was shown
+caught  interval stronger than its parts (L8): AssertionError: a status was shown
+caught  exact value claimed (L9): AssertionError: <re.Match object; span=(639, 655), match='code distance is'>
+caught  another site is contacted (P1): AssertionError: []
+caught  visit stored (P1): AssertionError: 
+caught  text set as HTML (P2): AssertionError: 
+caught  no content security policy (P2): AssertionError: 
+caught  digest unchecked (I4): AssertionError: a status was shown
+caught  unreadable record shown as PASS (P3): AssertionError: records/rlt-qec-002.json
+caught  dim text (P4): AssertionError: (320, [['“Specific observations of quantum relati', 2.418100279079368], ['No physical observat
+caught  long digests overflow (P4): AssertionError: sideways scrolling at 320
+caught  a word unexplained (P5): AssertionError: 
+caught  motto changed (U1): AssertionError: ['quantum.sister.now', 'Quantum results.', 'A good imagination encourages a specific observati
+caught  builder skips file digests (I2): AssertionError: accepted; expected a refusal about digest differs from the manifest
+caught  builder skips the manifest pin (I2): AssertionError: accepted; expected a refusal about manifest differs from the pin
+caught  builder accepts any level (I3): AssertionError: accepted; expected a refusal about has level
+caught  builder skips the audit rows (I3): AssertionError: refused for another reason: E1: '| Census routes 1 and 2 | both reproduce `Z7.txt` |' is not i
+caught  P3 linked to 002a again (S1): AssertionError: [('P3', '| **F8** for the base complex, X sector'), ('P3', 'every nontrivial cycle has weight 
+caught  search audit linked to 002b again (S1): AssertionError: [('E1', 'Independent execution audit of `790d45d`'), ('E1', '| Census routes 1 and 2 | both re
+caught  two executions share a source (S4): AssertionError: executions share a source
+caught  builder cites without looking (S2): AssertionError: C1: accepted without 'Throughout, G = Z15 × Z3' in its sections
+caught  level left off the page (S3): AssertionError: ('P1', 'P1 CERTIFICATE_CHECKED\n\nA search listed 46 cycles, the empty one included. All of th
+caught  level and status may differ (S3): AssertionError: a status was shown
+caught  open question without its statement (S5): AssertionError: The exact value of d_X. It is 8, 9 or 10.
+caught  status words said to be copied (S6): AssertionError: In the proof lane, each status word is copied from the level that the linked table gives, and 
+caught  AI authorship left out (S6): AssertionError: The construction and the Lean theorem are the work of the QECLean bb-distance-lean project. Da
+caught  no word on missing observations (D1): AssertionError: “Specific observations of quantum relationships” names the direction of this research.
+caught  motto called a result (D1): AssertionError: “Specific observations of quantum relationships” is what this page shows. No physical observat
+caught  absence claimed beside an observation (D2): AssertionError: 
+caught  large text overflows (V1): AssertionError: (320, 345)
+caught  low links (V2): AssertionError: (320, [['RLT-QEC-002b, section 8', 20], ['RLT-QEC-002b, section 8', 20], ['RLT-QEC-002b, secti
+caught  k unexplained (V3): AssertionError: P6 CERTIFICATE_CHECKED
+caught  equality unmarked (V3): AssertionError: P6 CERTIFICATE_CHECKED
+caught  circles allowed (V4): AssertionError: a status was shown
+caught  parts hidden (V4): AssertionError: 
+caught  written argument unlisted (V5): AssertionError: P2
+caught  a second record admitted (G1): AssertionError: a status was shown
+46 altered copies
+QSN_001_BITE=PASS
