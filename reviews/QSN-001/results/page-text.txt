@@ -1,0 +1,137 @@
+quantum.sister.now
+Specific observations of quantum relationships.
+
+A good imagination encourages a specific observation of local relationships.
+
+Pi — Expand imaginations
+π — Extend care
+Π — Resist illiteracy
+
+RLT-QEC-002
+
+How small can a hidden error be? A 90-qubit base complex
+
+An error-correcting code can miss an error that looks like nothing happened. This record is about the smallest such error in one half of one small construction. It is mathematics and computation; no device was involved.
+
+Each lane has its own evidence and its own status words. No lane lends its status to another, so there is no result for the record as a whole. This page ran no checker.
+
+Convention
+
+What was defined or assumed.
+
+C1 STATED
+
+The object is a 90-qubit complex over the group Z15 × Z3, given by A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹, with arithmetic modulo 2. Only one of its two sectors, X, is studied. d_X means the smallest number of qubits in an X cycle that is not a boundary.
+
+Because
+Definitions chosen before the calculation, following the upstream Lean source.
+Source
+RLT-QEC-002b, sections 1 and 2
+Status words in this lane
+Mathematical proof
+
+Arguments that cover all cases.
+
+P1 CERTIFICATE_CHECKED
+
+A search listed 46 cycles, and all of them are boundaries. Both boundary maps have rank 41. So the X sector has k = 8.
+
+Because
+Certificates that a separate short program checks.
+Trusts
+the checking program and Python; a reviewed dimension argument, for k
+Source
+RLT-QEC-002b, section 8
+
+P2 CERTIFICATE_CHECKED
+
+d_X ≤ 10
+
+Kind
+Upper bound
+Because
+One explicit cycle of weight 10, with a certificate that it is not a boundary.
+Trusts
+the checking program and Python
+Source
+RLT-QEC-002b, section 8
+
+P3 REVIEWED_ARGUMENT
+
+d_X ≥ 8
+
+Kind
+Lower bound
+Because
+Every cycle of weight 7 or less is on the list of 46 from P1, and each of those is a boundary. That the list is complete rests on a written argument that was reviewed, and on the program that carries it out.
+Trusts
+the reviewed completeness argument; a match between that argument and the program, confirmed by review; the checking program and Python
+Source
+RLT-QEC-002a, sections 4 and 8
+
+P4 REVIEWED_ARGUMENT
+
+8 ≤ d_X ≤ 10
+
+Kind
+Lower and upper bound
+Because
+P2 and P3 together. It takes the weaker of their two statuses.
+Trusts
+everything that P2 and P3 trust
+Source
+RLT-QEC-002b, section 8
+
+P5 REPORTED_BY_SOURCE
+
+The upstream project states the lower bound 8 as a Lean theorem, base_logical_floor.
+
+Kind
+Lower bound
+Because
+Read in the source. We have not rebuilt it or listed its axioms.
+Trusts
+the upstream report
+Source
+RLT-QEC-002b, sections 8 and 12
+Status words in this lane
+Computational execution
+
+Programs that ran.
+
+E1 PASS
+
+Two search routes gave the same 46 cycles. The builder reproduced its files. Both checkers accepted, and the tests passed.
+
+Because
+An execution audit of 2026-11-25, run in ChatGPT's environment, apart from the development runs. The checking program was tightened afterwards. Both reproductions at the linked commit passed again in a developer run on 2026-12-23.
+Source
+RLT-QEC-002b, section 13
+Status words in this lane
+Physical observation
+
+Measurements of a device or of nature.
+
+NONE_RECORDED No device, qubit or error rate was measured for this record.
+
+Status words in this lane
+Open questions
+The exact value of d_X. It is 8, 9 or 10, and this record does not say which.
+The second sector, called Z, and so the distance of the 90-qubit code. The code distance is the smaller of d_X and d_Z.
+The 360-qubit code built from this one. No hardware result exists here for either code.
+A proof checked by the RLT kernel.
+Obligations O-1 to O-8 of the research plan. They include a rebuild of the Lean theorem and a list of its axioms.
+Where this comes from
+Commit
+6514e29a59e2805b7feded176763318afe05b1d5
+Manifest of research/qec-002a, SHA-256
+839cb14e5a04a5f12b7adc2ea4829b5fe7a013c57102c6fd7a2837befc3ff8dd
+Manifest of research/qec-002b, SHA-256
+edbef6f89ff2e4fb2cd4bbf5b61fc4d81bc75016d685d1e61d90251eee64273d
+Links
+Reports and programs · Upstream Lean source
+Credit
+The construction and the Lean theorem are the work of the QECLean bb-distance-lean project. Dan Hawkley directed the RLT study of it. No endorsement by the upstream authors is implied.
+About this text
+Status words are copied from the tables of the linked documents. All other text is a written summary.
+Open quantum science · Reciprocal verification · SDG 5

@@ -1,0 +1,11 @@
+PASS  interpreter: 3.13.18
+PASS  files equal MANIFEST.sha256 (5 files)
+PASS  census: routes 1 and 2 both reproduce Z7.txt (46 masks)
+PASS  checker: ACCEPT: 46 masks; each a cycle of weight <= 7, strictly increasing, closed under the 45 translations, zero vector present
+PASS  tests: Ran 21 tests in 3.771s — OK (skipped=3)
+      source  BBDistance/Bravyi360/BaseCycleCensus.lean @ a83cafa (sha256 838c7f4a93e6…): 1954 entries; 46 of weight <= 7, weights {0: 1, 6: 45}
+      rlt     Z7.txt: 46 masks, weights {0: 1, 6: 45}  [diagnostic]
+      EQUAL   mask sets coincide (46 masks)
+PASS  source comparison: mask sets equal
+PASS  tests with source: Ran 21 tests in 4.902s — OK
+EXIT=0 11s

@@ -1,0 +1,18 @@
+readable  expected  the committed record
+refused   expected  execution word in proof lane
+refused   expected  proof word in execution lane
+refused   expected  observation word in proof lane
+refused   expected  overall field added
+refused   expected  interval above its weaker part
+refused   expected  interval combines an execution
+refused   probe     P3 names P1, which its text rests on, as a part
+readable  probe     P3 raised to KERNEL_CHECKED, P4 unchanged
+readable  probe     P2 relabelled as an exact value
+readable  probe     OBSERVED with the page's five details, and no inspection, recomputation, calibration, specimen or measurer
+readable  probe     OBSERVED, device 'Aer' (a simulator)
+readable  probe     OBSERVED, date 2026-99-99
+refused   expected  OBSERVED, device 'AerSimulator'
+readable  probe     KERNEL_CHECKED with native_decide and the compiler listed (007B lowers this to CERTIFICATE_CHECKED)
+readable  probe     P4 combining P2 with the report P5, status REPORTED_BY_SOURCE (007B never counts a report)
+readable  probe     REPORTED_BY_SOURCE in the observation lane, device 'AerSimulator'
+LANES=PASS

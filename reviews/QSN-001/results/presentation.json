@@ -1,0 +1,662 @@
+{
+ "desktop-1440": {
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "pageHeight": 4611,
+  "clipped": 0,
+  "lanes": [
+   {
+    "lane": "convention",
+    "top": 814,
+    "h3": "Convention",
+    "h3px": "18.72px",
+    "statuses": [
+     "STATED"
+    ]
+   },
+   {
+    "lane": "proof",
+    "top": 1309,
+    "h3": "Mathematical proof",
+    "h3px": "18.72px",
+    "statuses": [
+     "CERTIFICATE_CHECKED",
+     "CERTIFICATE_CHECKED",
+     "REVIEWED_ARGUMENT",
+     "REVIEWED_ARGUMENT",
+     "REPORTED_BY_SOURCE"
+    ]
+   },
+   {
+    "lane": "execution",
+    "top": 3016,
+    "h3": "Computational execution",
+    "h3px": "18.72px",
+    "statuses": [
+     "PASS"
+    ]
+   },
+   {
+    "lane": "observation",
+    "top": 3504,
+    "h3": "Physical observation",
+    "h3px": "18.72px",
+    "statuses": [
+     "NONE_RECORDED"
+    ]
+   }
+  ],
+  "statusColours": [
+   "rgb(226, 232, 240) rgb(100, 116, 139)"
+  ],
+  "smallTargets": [
+   [
+    "RLT-QEC-002b, sections 1 and 2",
+    246,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002a, sections 4 and 8",
+    249,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, sections 8 and 12",
+    255,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 13",
+    200,
+    20
+   ],
+   [
+    "Reports and programs",
+    168,
+    20
+   ],
+   [
+    "Upstream Lean source",
+    171,
+    20
+   ]
+  ],
+  "minFont": 14,
+  "headings": [
+   "H1 quantum.sister.now",
+   "H2 Specific observations of quantum relationships.",
+   "H2 How small can a hidden error be? A 90-qubit base complex",
+   "H3 Convention",
+   "H3 Mathematical proof",
+   "H3 Computational execution",
+   "H3 Physical observation",
+   "H3 Open questions",
+   "H3 Where this comes from"
+  ],
+  "landmarks": "MAIN ARTICLE SECTION SECTION SECTION SECTION SECTION SECTION FOOTER",
+  "console": [],
+  "openScrollWidth": 1440,
+  "textDoubledScrollWidth": 1440
+ },
+ "desktop-1280": {
+  "scrollWidth": 1280,
+  "innerWidth": 1280,
+  "pageHeight": 4581,
+  "clipped": 0,
+  "lanes": [
+   {
+    "lane": "convention",
+    "top": 799,
+    "h3": "Convention",
+    "h3px": "18.72px",
+    "statuses": [
+     "STATED"
+    ]
+   },
+   {
+    "lane": "proof",
+    "top": 1294,
+    "h3": "Mathematical proof",
+    "h3px": "18.72px",
+    "statuses": [
+     "CERTIFICATE_CHECKED",
+     "CERTIFICATE_CHECKED",
+     "REVIEWED_ARGUMENT",
+     "REVIEWED_ARGUMENT",
+     "REPORTED_BY_SOURCE"
+    ]
+   },
+   {
+    "lane": "execution",
+    "top": 3001,
+    "h3": "Computational execution",
+    "h3px": "18.72px",
+    "statuses": [
+     "PASS"
+    ]
+   },
+   {
+    "lane": "observation",
+    "top": 3489,
+    "h3": "Physical observation",
+    "h3px": "18.72px",
+    "statuses": [
+     "NONE_RECORDED"
+    ]
+   }
+  ],
+  "statusColours": [
+   "rgb(226, 232, 240) rgb(100, 116, 139)"
+  ],
+  "smallTargets": [
+   [
+    "RLT-QEC-002b, sections 1 and 2",
+    246,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002a, sections 4 and 8",
+    249,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, sections 8 and 12",
+    255,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 13",
+    200,
+    20
+   ],
+   [
+    "Reports and programs",
+    168,
+    20
+   ],
+   [
+    "Upstream Lean source",
+    171,
+    20
+   ]
+  ],
+  "minFont": 14,
+  "headings": [
+   "H1 quantum.sister.now",
+   "H2 Specific observations of quantum relationships.",
+   "H2 How small can a hidden error be? A 90-qubit base complex",
+   "H3 Convention",
+   "H3 Mathematical proof",
+   "H3 Computational execution",
+   "H3 Physical observation",
+   "H3 Open questions",
+   "H3 Where this comes from"
+  ],
+  "landmarks": "MAIN ARTICLE SECTION SECTION SECTION SECTION SECTION SECTION FOOTER",
+  "console": [],
+  "openScrollWidth": 1280,
+  "textDoubledScrollWidth": 1280
+ },
+ "tablet-768": {
+  "scrollWidth": 768,
+  "innerWidth": 768,
+  "pageHeight": 4648,
+  "clipped": 0,
+  "lanes": [
+   {
+    "lane": "convention",
+    "top": 832,
+    "h3": "Convention",
+    "h3px": "18.72px",
+    "statuses": [
+     "STATED"
+    ]
+   },
+   {
+    "lane": "proof",
+    "top": 1327,
+    "h3": "Mathematical proof",
+    "h3px": "18.72px",
+    "statuses": [
+     "CERTIFICATE_CHECKED",
+     "CERTIFICATE_CHECKED",
+     "REVIEWED_ARGUMENT",
+     "REVIEWED_ARGUMENT",
+     "REPORTED_BY_SOURCE"
+    ]
+   },
+   {
+    "lane": "execution",
+    "top": 3034,
+    "h3": "Computational execution",
+    "h3px": "18.72px",
+    "statuses": [
+     "PASS"
+    ]
+   },
+   {
+    "lane": "observation",
+    "top": 3523,
+    "h3": "Physical observation",
+    "h3px": "18.72px",
+    "statuses": [
+     "NONE_RECORDED"
+    ]
+   }
+  ],
+  "statusColours": [
+   "rgb(226, 232, 240) rgb(100, 116, 139)"
+  ],
+  "smallTargets": [
+   [
+    "RLT-QEC-002b, sections 1 and 2",
+    246,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002a, sections 4 and 8",
+    249,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, sections 8 and 12",
+    255,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 13",
+    200,
+    20
+   ],
+   [
+    "Reports and programs",
+    168,
+    20
+   ],
+   [
+    "Upstream Lean source",
+    171,
+    20
+   ]
+  ],
+  "minFont": 14,
+  "headings": [
+   "H1 quantum.sister.now",
+   "H2 Specific observations of quantum relationships.",
+   "H2 How small can a hidden error be? A 90-qubit base complex",
+   "H3 Convention",
+   "H3 Mathematical proof",
+   "H3 Computational execution",
+   "H3 Physical observation",
+   "H3 Open questions",
+   "H3 Where this comes from"
+  ],
+  "landmarks": "MAIN ARTICLE SECTION SECTION SECTION SECTION SECTION SECTION FOOTER",
+  "console": [],
+  "openScrollWidth": 768,
+  "textDoubledScrollWidth": 768
+ },
+ "phone-390": {
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "pageHeight": 6411,
+  "clipped": 0,
+  "lanes": [
+   {
+    "lane": "convention",
+    "top": 1038,
+    "h3": "Convention",
+    "h3px": "18.72px",
+    "statuses": [
+     "STATED"
+    ]
+   },
+   {
+    "lane": "proof",
+    "top": 1731,
+    "h3": "Mathematical proof",
+    "h3px": "18.72px",
+    "statuses": [
+     "CERTIFICATE_CHECKED",
+     "CERTIFICATE_CHECKED",
+     "REVIEWED_ARGUMENT",
+     "REVIEWED_ARGUMENT",
+     "REPORTED_BY_SOURCE"
+    ]
+   },
+   {
+    "lane": "execution",
+    "top": 4145,
+    "h3": "Computational execution",
+    "h3px": "18.72px",
+    "statuses": [
+     "PASS"
+    ]
+   },
+   {
+    "lane": "observation",
+    "top": 4824,
+    "h3": "Physical observation",
+    "h3px": "18.72px",
+    "statuses": [
+     "NONE_RECORDED"
+    ]
+   }
+  ],
+  "statusColours": [
+   "rgb(226, 232, 240) rgb(100, 116, 139)"
+  ],
+  "smallTargets": [
+   [
+    "RLT-QEC-002b, sections 1 and 2",
+    246,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002a, sections 4 and 8",
+    249,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, sections 8 and 12",
+    255,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 13",
+    200,
+    20
+   ],
+   [
+    "Reports and programs",
+    168,
+    20
+   ]
+  ],
+  "minFont": 14,
+  "headings": [
+   "H1 quantum.sister.now",
+   "H2 Specific observations of quantum relationships.",
+   "H2 How small can a hidden error be? A 90-qubit base complex",
+   "H3 Convention",
+   "H3 Mathematical proof",
+   "H3 Computational execution",
+   "H3 Physical observation",
+   "H3 Open questions",
+   "H3 Where this comes from"
+  ],
+  "landmarks": "MAIN ARTICLE SECTION SECTION SECTION SECTION SECTION SECTION FOOTER",
+  "console": [],
+  "openScrollWidth": 390,
+  "textDoubledScrollWidth": 390
+ },
+ "phone-320": {
+  "scrollWidth": 320,
+  "innerWidth": 320,
+  "pageHeight": 7469,
+  "clipped": 0,
+  "lanes": [
+   {
+    "lane": "convention",
+    "top": 1192,
+    "h3": "Convention",
+    "h3px": "18.72px",
+    "statuses": [
+     "STATED"
+    ]
+   },
+   {
+    "lane": "proof",
+    "top": 2031,
+    "h3": "Mathematical proof",
+    "h3px": "18.72px",
+    "statuses": [
+     "CERTIFICATE_CHECKED",
+     "CERTIFICATE_CHECKED",
+     "REVIEWED_ARGUMENT",
+     "REVIEWED_ARGUMENT",
+     "REPORTED_BY_SOURCE"
+    ]
+   },
+   {
+    "lane": "execution",
+    "top": 4890,
+    "h3": "Computational execution",
+    "h3px": "18.72px",
+    "statuses": [
+     "PASS"
+    ]
+   },
+   {
+    "lane": "observation",
+    "top": 5685,
+    "h3": "Physical observation",
+    "h3px": "18.72px",
+    "statuses": [
+     "NONE_RECORDED"
+    ]
+   }
+  ],
+  "statusColours": [
+   "rgb(226, 232, 240) rgb(100, 116, 139)"
+  ],
+  "smallTargets": [
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 13",
+    200,
+    20
+   ],
+   [
+    "Reports and programs",
+    168,
+    20
+   ]
+  ],
+  "minFont": 14,
+  "headings": [
+   "H1 quantum.sister.now",
+   "H2 Specific observations of quantum relationships.",
+   "H2 How small can a hidden error be? A 90-qubit base complex",
+   "H3 Convention",
+   "H3 Mathematical proof",
+   "H3 Computational execution",
+   "H3 Physical observation",
+   "H3 Open questions",
+   "H3 Where this comes from"
+  ],
+  "landmarks": "MAIN ARTICLE SECTION SECTION SECTION SECTION SECTION SECTION FOOTER",
+  "console": [],
+  "openScrollWidth": 320,
+  "textDoubledScrollWidth": 345
+ },
+ "phone-landscape": {
+  "scrollWidth": 844,
+  "innerWidth": 844,
+  "pageHeight": 4458,
+  "clipped": 0,
+  "lanes": [
+   {
+    "lane": "convention",
+    "top": 737,
+    "h3": "Convention",
+    "h3px": "18.72px",
+    "statuses": [
+     "STATED"
+    ]
+   },
+   {
+    "lane": "proof",
+    "top": 1232,
+    "h3": "Mathematical proof",
+    "h3px": "18.72px",
+    "statuses": [
+     "CERTIFICATE_CHECKED",
+     "CERTIFICATE_CHECKED",
+     "REVIEWED_ARGUMENT",
+     "REVIEWED_ARGUMENT",
+     "REPORTED_BY_SOURCE"
+    ]
+   },
+   {
+    "lane": "execution",
+    "top": 2939,
+    "h3": "Computational execution",
+    "h3px": "18.72px",
+    "statuses": [
+     "PASS"
+    ]
+   },
+   {
+    "lane": "observation",
+    "top": 3428,
+    "h3": "Physical observation",
+    "h3px": "18.72px",
+    "statuses": [
+     "NONE_RECORDED"
+    ]
+   }
+  ],
+  "statusColours": [
+   "rgb(226, 232, 240) rgb(100, 116, 139)"
+  ],
+  "smallTargets": [
+   [
+    "RLT-QEC-002b, sections 1 and 2",
+    246,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002a, sections 4 and 8",
+    249,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 8",
+    194,
+    20
+   ],
+   [
+    "RLT-QEC-002b, sections 8 and 12",
+    255,
+    20
+   ],
+   [
+    "RLT-QEC-002b, section 13",
+    200,
+    20
+   ],
+   [
+    "Reports and programs",
+    168,
+    20
+   ],
+   [
+    "Upstream Lean source",
+    171,
+    20
+   ]
+  ],
+  "minFont": 14,
+  "headings": [
+   "H1 quantum.sister.now",
+   "H2 Specific observations of quantum relationships.",
+   "H2 How small can a hidden error be? A 90-qubit base complex",
+   "H3 Convention",
+   "H3 Mathematical proof",
+   "H3 Computational execution",
+   "H3 Physical observation",
+   "H3 Open questions",
+   "H3 Where this comes from"
+  ],
+  "landmarks": "MAIN ARTICLE SECTION SECTION SECTION SECTION SECTION SECTION FOOTER",
+  "console": [],
+  "openScrollWidth": 844,
+  "textDoubledScrollWidth": 844
+ },
+ "browser": "159.0.8154.112"
+}

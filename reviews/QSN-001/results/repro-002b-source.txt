@@ -1,0 +1,13 @@
+PASS  interpreter: 3.13.18
+PASS  files equal MANIFEST.sha256 (7 files)
+PASS  accepted RLT-QEC-002a evidence unchanged
+PASS  builder reproduces W.txt, ranks.json, structure.txt — witnesses 46; rank d2 41, rank d1 41, k 8, homology classes 256; nonvacuity witness u of weight 10; structure ['equal', 'kernel']
+PASS  checker: ACCEPT: 46 witnesses with d2 c = u for every census mask; rank d2 = 41, rank d1 = 41 (certified both ways); k = 8, 256 homology classes; nonvacuity witness verified (cycle of weight 10 outside im d2, so d_X <= 10); d1 d2 = 0; structure verified
+PASS  tests: Ran 34 tests in 5.301s — OK (skipped=3)
+      source  BBDistance/Bravyi360/BaseCycleCensus.lean @ a83cafa (sha256 838c7f4a93e6…): baseBoundaryWindow 45 pairs, baseFloorPairs 46 pairs
+      A  indexed columns: EQUAL (window entry i = d2 delta_g with face(g) = i, for all 45 indices)
+      B  source witnesses: census set EQUAL; d2 c_src = u for 46/46 pairs -> VERIFIED
+      C  diagnostic: source coefficient = RLT coefficient for 42 masks; differs by an element of ker d2 for 4; other 0
+PASS  source correspondence: A indexed columns EQUAL; B source witnesses VERIFIED
+PASS  tests with source: Ran 34 tests in 6.381s — OK
+EXIT=0 13s

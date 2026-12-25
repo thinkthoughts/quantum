@@ -1,0 +1,14 @@
+found   C1 'd_X' in RLT-QEC-002b, sections 1 and 2
+found   C1 'x¹⁰' in RLT-QEC-002b, sections 1 and 2
+found   P1 '| Z₇ ⊆ B₁' in RLT-QEC-002b, section 8
+found   P1 '| rank ∂2 = 41' in RLT-QEC-002b, section 8
+found   P1 '| k = 8' in RLT-QEC-002b, section 8
+found   P2 '| **d_X ≤ 10**' in RLT-QEC-002b, section 8
+MISSING P3 '| **F8**' in RLT-QEC-002a, sections 4 and 8
+found   P4 '| **8 ≤ d_X ≤ 10**' in RLT-QEC-002b, section 8
+found   P5 '| `base_logical_floor` (Lean)' in RLT-QEC-002b, sections 8 and 12
+MISSING E1 'Census routes 1 and 2' in RLT-QEC-002b, section 13
+found   E1 '| Builder |' in RLT-QEC-002b, section 13
+found   E1 'Standalone checker' in RLT-QEC-002b, section 13
+found   E1 '| Regression tests |' in RLT-QEC-002b, section 13
+2 missing

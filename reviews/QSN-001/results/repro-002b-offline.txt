@@ -1,0 +1,8 @@
+PASS  interpreter: 3.13.18
+PASS  files equal MANIFEST.sha256 (7 files)
+PASS  accepted RLT-QEC-002a evidence unchanged
+PASS  builder reproduces W.txt, ranks.json, structure.txt — witnesses 46; rank d2 41, rank d1 41, k 8, homology classes 256; nonvacuity witness u of weight 10; structure ['equal', 'kernel']
+PASS  checker: ACCEPT: 46 witnesses with d2 c = u for every census mask; rank d2 = 41, rank d1 = 41 (certified both ways); k = 8, 256 homology classes; nonvacuity witness verified (cycle of weight 10 outside im d2, so d_X <= 10); d1 d2 = 0; structure verified
+PASS  tests: Ran 34 tests in 5.326s — OK (skipped=3)
+SKIP  source correspondence (pass an absolute bb-distance-lean checkout path)
+EXIT=0 5s
