@@ -1,0 +1,33 @@
+{
+ "id": "QSN-001-CORRECTION-001",
+ "registered": "2026-12-24",
+ "sources": {
+  "C1": [["d_X", "x¹⁰"]],
+  "P1": [["| Z₇ ⊆ B₁", "**V**"]],
+  "P2": [["| **d_X ≤ 10**", "**V**"]],
+  "P3": [["| **F8** for the base complex, X sector", "**R**"], ["every nontrivial cycle has weight ≥ 8"]],
+  "P4": [["| **8 ≤ d_X ≤ 10**", "**R**"]],
+  "P5": [["| `base_logical_floor` (Lean)", "K (Lean), reported"]],
+  "P6": [["| rank ∂2 = 41, rank ∂1 = 41", "**V**"], ["| k = 8, 256 classes", "**V**"]],
+  "E1": [["Independent execution audit of `790d45d`", "ACCEPT"], ["| Census routes 1 and 2 | both reproduce `Z7.txt` |"], ["| Soundness checker | ACCEPT |"], ["21 tests pass"]],
+  "E2": [["Independent execution audit of `444844c`", "ACCEPT"], ["| Builder | reproduces"], ["| Standalone checker | ACCEPT |"], ["all 29 test methods pass"], ["its census was not re-enumerated in this audit"]],
+  "E3": [["replay in the same kind of environment"], ["| QEC-002a | exit 0"], ["| QEC-002b | exit 0"], ["Both against the upstream source"]]
+ },
+ "controls": {
+  "S1": {"case": "every statement on the page, against the sections that its link names", "required": "each registered text stands on one line of those sections; no statement lacks an entry, and no entry lacks a statement"},
+  "S2": {"case": "the builder with a statement cited to the wrong document, to the wrong section, or with the cited row moved or removed", "required": "builder refuses"},
+  "S3": {"case": "level and status word of each proof statement", "required": "the page shows the level as the source writes it; a pair that breaks the translation is unreadable"},
+  "S4": {"case": "each execution", "required": "it names the commit it ran on, that commit stands in its linked section, and no two executions share a source"},
+  "S5": {"case": "an open question that gives values of d_X", "required": "names the statement that they come from"},
+  "S6": {"case": "the text about status words and the credit", "required": "says which words are translated and which were assigned; names the AI tools and what each did"},
+  "D1": {"case": "the motto, with the page complete, with JavaScript off, and with an unreadable record", "required": "motto unchanged; directly after the heading block, a sentence calls it a direction of research and says that no physical observation is recorded"},
+  "D2": {"case": "that sentence while a record holds an observation", "required": "record unreadable, so the two can never contradict each other"},
+  "V1": {"case": "widths 320, 390 and 1280 with text at 200%, all details open", "required": "no sideways scrolling"},
+  "V2": {"case": "every link and summary at those widths", "required": "at least 24 pixels high"},
+  "V3": {"case": "the words cycle, boundary and k", "required": "explained in the text; the ranks and k are marked as an equality"},
+  "V4": {"case": "statements that rest on others", "required": "P3 shows P1, and P4 shows P2 and P3; a circle, an unknown part, or a status above a part is unreadable"},
+  "V5": {"case": "short written arguments behind P2, P3 and P6", "required": "listed under what they trust"},
+  "G1": {"case": "an index with a second record", "required": "unreadable, while the terminology alignment T1 to T4 is open"},
+  "W1": {"case": "the controls run on a clean copy", "required": "no file is left behind"}
+ }
+}
