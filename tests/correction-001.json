@@ -2,7 +2,7 @@
  "id": "QSN-001-CORRECTION-001",
  "registered": "2026-12-24",
  "sources": {
-  "C1": [["d_X", "x¹⁰"]],
+  "C1": [["| Minimum logical weight d_X |"], ["A = x⁹ + y + y², B = 1 + x¹⁰ + x¹¹"]],
   "P1": [["| Z₇ ⊆ B₁", "**V**"]],
   "P2": [["| **d_X ≤ 10**", "**V**"]],
   "P3": [["| **F8** for the base complex, X sector", "**R**"], ["every nontrivial cycle has weight ≥ 8"]],

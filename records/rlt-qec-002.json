@@ -1,15 +1,15 @@
 {
- "format": "quantum-record/1",
+ "format": "quantum-record/2",
  "id": "RLT-QEC-002",
  "title": "How small can a hidden error be? A 90-qubit base complex",
  "summary": "An error-correcting code can miss an error that looks like nothing happened. This record is about the smallest such error in one half of one small construction. It is mathematics and computation; no device was involved.",
- "text_origin": "Status words are copied from the tables of the linked documents. All other text is a written summary.",
+ "text_origin": "In the proof lane, each status word is translated from the level that the linked table gives, and that level is shown beside it. The other status words were assigned by the author of this page. All other text is a written summary.",
  "lanes": {
   "convention": [
    {
     "id": "C1",
     "status": "STATED",
-    "text": "The object is a 90-qubit complex over the group Z15 × Z3, given by A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹, with arithmetic modulo 2. Only one of its two sectors, X, is studied. d_X means the smallest number of qubits in an X cycle that is not a boundary.",
+    "text": "The object is a 90-qubit complex over the group Z15 × Z3, given by A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹, with arithmetic modulo 2. It has two linear maps: ∂2 takes sets of 45 faces to sets of qubits, and ∂1 takes sets of qubits to sets of 45 checks. A cycle is a set of qubits that ∂1 sends to nothing. A boundary is a set of qubits that ∂2 produces; every boundary is a cycle. Only one of the two sectors, X, is studied. d_X means the smallest number of qubits in an X cycle that is not a boundary.",
     "basis": "Definitions chosen before the calculation, following the upstream Lean source.",
     "source": {
      "label": "RLT-QEC-002b, sections 1 and 2",
@@ -21,12 +21,12 @@
    {
     "id": "P1",
     "status": "CERTIFICATE_CHECKED",
-    "text": "A search listed 46 cycles, and all of them are boundaries. Both boundary maps have rank 41. So the X sector has k = 8.",
+    "level": "V",
+    "text": "A search listed 46 cycles, the empty one included. All of them are boundaries.",
     "bound": "none",
-    "basis": "Certificates that a separate short program checks.",
+    "basis": "One certificate for each cycle, which a separate short program checks.",
     "trusts": [
-     "the checking program and Python",
-     "a reviewed dimension argument, for k"
+     "the checking program and Python"
     ],
     "methods": [],
     "combines": [],
@@ -38,11 +38,13 @@
    {
     "id": "P2",
     "status": "CERTIFICATE_CHECKED",
+    "level": "V",
     "text": "d_X ≤ 10",
     "bound": "upper",
-    "basis": "One explicit cycle of weight 10, with a certificate that it is not a boundary.",
+    "basis": "One explicit cycle of weight 10, with a certificate that it is not a boundary. This cycle also shows that d_X exists.",
     "trusts": [
-     "the checking program and Python"
+     "the checking program and Python",
+     "a short written argument, reviewed, that such a certificate rules out a boundary (section 4.3)"
     ],
     "methods": [],
     "combines": [],
@@ -54,24 +56,29 @@
    {
     "id": "P3",
     "status": "REVIEWED_ARGUMENT",
+    "level": "R",
     "text": "d_X ≥ 8",
     "bound": "lower",
-    "basis": "Every cycle of weight 7 or less is on the list of 46 from P1, and each of those is a boundary. That the list is complete rests on a written argument that was reviewed, and on the program that carries it out.",
+    "basis": "Every cycle of weight 7 or less is on the list of 46 from P1, and each of those is a boundary. That the list is complete rests on a written argument that was reviewed (RLT-QEC-002a, section 4), and on the program that carries it out.",
     "trusts": [
      "the reviewed completeness argument",
      "a match between that argument and the program, confirmed by review",
+     "a short written argument, reviewed, from the complete list to the bound (section 7.1)",
      "the checking program and Python"
     ],
     "methods": [],
-    "combines": [],
+    "combines": [
+     "P1"
+    ],
     "source": {
-     "label": "RLT-QEC-002a, sections 4 and 8",
-     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002a.md"
+     "label": "RLT-QEC-002b, sections 7 and 8",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
     }
    },
    {
     "id": "P4",
     "status": "REVIEWED_ARGUMENT",
+    "level": "R",
     "text": "8 ≤ d_X ≤ 10",
     "bound": "interval",
     "basis": "P2 and P3 together. It takes the weaker of their two statuses.",
@@ -91,6 +98,7 @@
    {
     "id": "P5",
     "status": "REPORTED_BY_SOURCE",
+    "level": "K (Lean), reported",
     "text": "The upstream project states the lower bound 8 as a Lean theorem, base_logical_floor.",
     "bound": "lower",
     "basis": "Read in the source. We have not rebuilt it or listed its axioms.",
@@ -103,18 +111,58 @@
      "label": "RLT-QEC-002b, sections 8 and 12",
      "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
     }
+   },
+   {
+    "id": "P6",
+    "status": "CERTIFICATE_CHECKED",
+    "level": "V",
+    "text": "Both maps, ∂1 and ∂2, have rank 41. So k = 90 − 41 − 41 = 8 in the X sector. Here k is the dimension of the space of cycles when boundaries count as zero.",
+    "bound": "exact",
+    "basis": "Certificates for both ranks, which the same short program checks.",
+    "trusts": [
+     "the checking program and Python",
+     "a short written dimension argument, reviewed, from the ranks to k (section 4.3)"
+    ],
+    "methods": [],
+    "combines": [],
+    "source": {
+     "label": "RLT-QEC-002b, section 8",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
    }
   ],
   "execution": [
    {
     "id": "E1",
     "status": "PASS",
-    "text": "Two search routes gave the same 46 cycles. The builder reproduced its files. Both checkers accepted, and the tests passed.",
-    "basis": "An execution audit of 2026-11-25, run in ChatGPT's environment, apart from the development runs. The checking program was tightened afterwards. Both reproductions at the linked commit passed again in a developer run on 2026-12-23.",
+    "text": "Two search routes gave the same 46 cycles. The checking program accepted the list, and all 21 tests passed.",
+    "basis": "An execution audit of commit 790d45d on 2026-11-25, run in ChatGPT's environment, apart from the development runs.",
+    "kind": "program",
+    "source": {
+     "label": "RLT-QEC-002a, section 12",
+     "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002a.md"
+    }
+   },
+   {
+    "id": "E2",
+    "status": "PASS",
+    "text": "The builder reproduced its files. The checking program accepted the certificates, and all 29 tests passed.",
+    "basis": "An execution audit of commit 444844c on 2026-11-25, run in ChatGPT's environment. It took the list of 46 cycles as given. The checking program was tightened afterwards.",
     "kind": "program",
     "source": {
      "label": "RLT-QEC-002b, section 13",
      "url": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+    }
+   },
+   {
+    "id": "E3",
+    "status": "PASS",
+    "text": "Both reproductions passed at the pinned commit, also when compared with the upstream source.",
+    "basis": "Run on 2026-12-24 at commit 6514e29 by the Claude session that reviewed the first version of this page. It is a replay in the same kind of environment as the development runs, and no independent reproduction.",
+    "kind": "program",
+    "source": {
+     "label": "QSN-001 review: What was reproduced, and by which means",
+     "url": "https://github.com/thinkthoughts/quantum/blob/86c651c89b1ed51b85685be79fd5cad21de708e3/reviews/QSN-001/REVIEW.md"
     }
    }
   ],
@@ -125,7 +173,7 @@
  },
  "contradictions": [],
  "open": [
-  "The exact value of d_X. It is 8, 9 or 10, and this record does not say which.",
+  "The exact value of d_X. P4 leaves 8, 9 and 10.",
   "The second sector, called Z, and so the distance of the 90-qubit code. The code distance is the smaller of d_X and d_Z.",
   "The 360-qubit code built from this one. No hardware result exists here for either code.",
   "A proof checked by the RLT kernel.",
@@ -154,5 +202,5 @@
    "url": "https://github.com/QECLean/bb-distance-lean/tree/a83cafad4d041427af4ddb54085493d3f9dd02d2"
   }
  ],
- "credit": "The construction and the Lean theorem are the work of the QECLean bb-distance-lean project. Dan Hawkley directed the RLT study of it. No endorsement by the upstream authors is implied."
+ "credit": "The construction and the Lean theorem are the work of the QECLean bb-distance-lean project. Dan Hawkley directed the RLT study of it. Claude, an AI system by Anthropic, wrote the programs and reports of that study, and this page with its tests. A second Claude session reviewed the first version of the page and then corrected it. ChatGPT, an AI system by OpenAI, ran the two execution audits of November 2026. No endorsement by the upstream authors is implied."
 }

@@ -4,7 +4,7 @@
     python3 -I tools/build_record.py --source RLT_CLONE [--check]
 
 The clone is only read. Status words come from the level tables and audit tables of the pinned documents. The sentences come from
-the texts below and are written summaries. This program runs no checker. --check builds in memory and compares.
+the texts below and are written summaries. A statement is refused unless the sections that it links to contain what it is cited for. This program runs no checker. --check builds in memory and compares.
 Needs git and Python 3.10 or later, and nothing else.
 """
 import argparse, hashlib, json, re, subprocess, sys
@@ -26,8 +26,14 @@ LEVELS = {  # document, claim as written in its table, level that these texts we
     "interval": (B, "**8 ≤ d_X ≤ 10**", "R"), "lean": (B, "`base_logical_floor` (Lean)", "K (Lean), reported")}
 AUDIT = {A: ["| Census routes 1 and 2 | both reproduce `Z7.txt` |", "| Soundness checker | ACCEPT |", "| Test suite with source, Python 3.13.5 | 21 tests pass, none skipped |"],
          B: ["| Builder | reproduces `W.txt`, `ranks.json`, `structure.txt` |", "| Standalone checker | ACCEPT |", "| Regression tests | all 29 test methods pass, across split execution invocations |"]}
+CITES = {  # statement: document, sections named in its link, starts of the lines that must stand there
+    "C1": (B, (1, 2), ["Throughout, G = Z15 × Z3", "| Minimum logical weight d_X |"]), "P1": (B, (8,), ["| Z₇ ⊆ B₁"]), "P2": (B, (8,), ["| **d_X ≤ 10**"]),
+    "P3": (B, (7, 8), ["*If (i) every cycle of weight ≤ 7", "| **F8** for the base complex, X sector"]), "P4": (B, (8,), ["| **8 ≤ d_X ≤ 10**"]),
+    "P5": (B, (8, 12), ["| `base_logical_floor` (Lean)", "| O-6 |"]), "P6": (B, (8,), ["| rank ∂2 = 41, rank ∂1 = 41", "| k = 8, 256 classes"]),
+    "E1": (A, (12,), ["**Independent execution audit of `790d45d`**", *AUDIT[A]]), "E2": (B, (13,), ["**Independent execution audit of `444844c`**", *AUDIT[B]])}
+REVIEW = "https://github.com/thinkthoughts/quantum/blob/86c651c89b1ed51b85685be79fd5cad21de708e3/reviews/QSN-001/REVIEW.md"
 OPEN = [
-    "The exact value of d_X. It is 8, 9 or 10, and this record does not say which.",
+    "The exact value of d_X. P4 leaves 8, 9 and 10.",
     "The second sector, called Z, and so the distance of the 90-qubit code. The code distance is the smaller of d_X and d_Z.",
     "The 360-qubit code built from this one. No hardware result exists here for either code.",
     "A proof checked by the RLT kernel.",
@@ -80,6 +86,16 @@ def level(text, claim):
     return m[1] or m[2]
 
 
+def cite(text, i):
+    """The link of one statement, given only if every cited line stands in the sections that the link names."""
+    doc, sections, rows = CITES[i]
+    parts = dict(re.findall(r"^## (\d+)\. [^\n]*\n(.*?)(?=^## |\Z)", text[doc], re.M | re.S))
+    lines = [l for n in sections for l in parts.get(str(n), "").splitlines()]
+    for row in rows:
+        need(any(l.startswith(row) for l in lines), f"{i}: {row!r} is not in section {sections} of {doc}")
+    return {"label": f"{Path(doc).stem}, section{'s' * (len(sections) > 1)} {' and '.join(map(str, sections))}", "url": f"{REPO}/blob/{COMMIT}/{doc}"}
+
+
 def build(files):
     for folder, (digest, count) in MANIFESTS.items():
         m = files[f"{folder}/MANIFEST.sha256"]; want = manifest(m, folder)
@@ -99,34 +115,40 @@ def build(files):
         need("**Status.** Accepted, 2026-11-25." in text[doc], f"{doc}: acceptance line")
         for r in rows:
             need(r in text[doc].splitlines(), f"{doc}: audit row {r!r}")
-    link = lambda p, label: {"label": label, "url": f"{REPO}/blob/{COMMIT}/{p}"}
-    proof = lambda i, status, body, basis, trusts, src, bound="none", combines=(), methods=(): {
-        "id": i, "status": status, "text": body, "bound": bound, "basis": basis, "trusts": trusts, "methods": list(methods), "combines": list(combines), "source": src}
+    link = {i: cite(text, i) for i in CITES}
+    proof = lambda i, key, body, basis, trusts, bound="none", combines=(): {
+        "id": i, "status": got[key], "level": LEVELS[key][2], "text": body, "bound": bound, "basis": basis, "trusts": trusts, "methods": [], "combines": list(combines), "source": link[i]}
+    ran = lambda i, body, basis, source: {"id": i, "status": "PASS", "text": body, "basis": basis, "kind": "program", "source": source}
+    need(got["boundaries"] == got["ranks"] == got["classes"] == weakest("boundaries", "ranks", "classes"), "the levels behind P1 and P6 differ")
+    checker = "the checking program and Python"
     lanes = {
         "convention": [{"id": "C1", "status": "STATED",
-            "text": "The object is a 90-qubit complex over the group Z15 × Z3, given by A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹, with arithmetic modulo 2. Only one of its two sectors, X, is studied. d_X means the smallest number of qubits in an X cycle that is not a boundary.",
-            "basis": "Definitions chosen before the calculation, following the upstream Lean source.", "source": link(B, "RLT-QEC-002b, sections 1 and 2")}],
+            "text": "The object is a 90-qubit complex over the group Z15 × Z3, given by A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹, with arithmetic modulo 2. It has two linear maps: ∂2 takes sets of 45 faces to sets of qubits, and ∂1 takes sets of qubits to sets of 45 checks. A cycle is a set of qubits that ∂1 sends to nothing. A boundary is a set of qubits that ∂2 produces; every boundary is a cycle. Only one of the two sectors, X, is studied. d_X means the smallest number of qubits in an X cycle that is not a boundary.",
+            "basis": "Definitions chosen before the calculation, following the upstream Lean source.", "source": link["C1"]}],
         "proof": [
-            proof("P1", weakest("boundaries", "ranks", "classes"), "A search listed 46 cycles, and all of them are boundaries. Both boundary maps have rank 41. So the X sector has k = 8.",
-                  "Certificates that a separate short program checks.", ["the checking program and Python", "a reviewed dimension argument, for k"], link(B, "RLT-QEC-002b, section 8")),
-            proof("P2", got["upper"], "d_X ≤ 10", "One explicit cycle of weight 10, with a certificate that it is not a boundary.", ["the checking program and Python"], link(B, "RLT-QEC-002b, section 8"), "upper"),
-            proof("P3", got["lower"], "d_X ≥ 8", "Every cycle of weight 7 or less is on the list of 46 from P1, and each of those is a boundary. That the list is complete rests on a written argument that was reviewed, and on the program that carries it out.",
-                  ["the reviewed completeness argument", "a match between that argument and the program, confirmed by review", "the checking program and Python"], link(A, "RLT-QEC-002a, sections 4 and 8"), "lower"),
-            proof("P4", got["interval"], "8 ≤ d_X ≤ 10", "P2 and P3 together. It takes the weaker of their two statuses.", ["everything that P2 and P3 trust"], link(B, "RLT-QEC-002b, section 8"), "interval", ["P2", "P3"]),
-            proof("P5", got["lean"], "The upstream project states the lower bound 8 as a Lean theorem, base_logical_floor.", "Read in the source. We have not rebuilt it or listed its axioms.", ["the upstream report"], link(B, "RLT-QEC-002b, sections 8 and 12"), "lower")],
-        "execution": [{"id": "E1", "status": "PASS",
-            "text": "Two search routes gave the same 46 cycles. The builder reproduced its files. Both checkers accepted, and the tests passed.",
-            "basis": "An execution audit of 2026-11-25, run in ChatGPT's environment, apart from the development runs. The checking program was tightened afterwards. Both reproductions at the linked commit passed again in a developer run on 2026-12-23.", "kind": "program",
-            "source": link(B, "RLT-QEC-002b, section 13")}],
+            proof("P1", "boundaries", "A search listed 46 cycles, the empty one included. All of them are boundaries.", "One certificate for each cycle, which a separate short program checks.", [checker]),
+            proof("P2", "upper", "d_X ≤ 10", "One explicit cycle of weight 10, with a certificate that it is not a boundary. This cycle also shows that d_X exists.",
+                  [checker, "a short written argument, reviewed, that such a certificate rules out a boundary (section 4.3)"], "upper"),
+            proof("P3", "lower", "d_X ≥ 8", "Every cycle of weight 7 or less is on the list of 46 from P1, and each of those is a boundary. That the list is complete rests on a written argument that was reviewed (RLT-QEC-002a, section 4), and on the program that carries it out.",
+                  ["the reviewed completeness argument", "a match between that argument and the program, confirmed by review", "a short written argument, reviewed, from the complete list to the bound (section 7.1)", checker], "lower", ["P1"]),
+            proof("P4", "interval", "8 ≤ d_X ≤ 10", "P2 and P3 together. It takes the weaker of their two statuses.", ["everything that P2 and P3 trust"], "interval", ["P2", "P3"]),
+            proof("P5", "lean", "The upstream project states the lower bound 8 as a Lean theorem, base_logical_floor.", "Read in the source. We have not rebuilt it or listed its axioms.", ["the upstream report"], "lower"),
+            proof("P6", "classes", "Both maps, ∂1 and ∂2, have rank 41. So k = 90 − 41 − 41 = 8 in the X sector. Here k is the dimension of the space of cycles when boundaries count as zero.", "Certificates for both ranks, which the same short program checks.",
+                  [checker, "a short written dimension argument, reviewed, from the ranks to k (section 4.3)"], "exact")],
+        "execution": [
+            ran("E1", "Two search routes gave the same 46 cycles. The checking program accepted the list, and all 21 tests passed.", "An execution audit of commit 790d45d on 2026-11-25, run in ChatGPT's environment, apart from the development runs.", link["E1"]),
+            ran("E2", "The builder reproduced its files. The checking program accepted the certificates, and all 29 tests passed.", "An execution audit of commit 444844c on 2026-11-25, run in ChatGPT's environment. It took the list of 46 cycles as given. The checking program was tightened afterwards.", link["E2"]),
+            ran("E3", "Both reproductions passed at the pinned commit, also when compared with the upstream source.", "Run on 2026-12-24 at commit 6514e29 by the Claude session that reviewed the first version of this page. It is a replay in the same kind of environment as the development runs, and no independent reproduction.",
+                {"label": "QSN-001 review: What was reproduced, and by which means", "url": REVIEW})],
         "observation": []}
     return {
-        "format": "quantum-record/1", "id": "RLT-QEC-002", "title": "How small can a hidden error be? A 90-qubit base complex",
+        "format": "quantum-record/2", "id": "RLT-QEC-002", "title": "How small can a hidden error be? A 90-qubit base complex",
         "summary": "An error-correcting code can miss an error that looks like nothing happened. This record is about the smallest such error in one half of one small construction. It is mathematics and computation; no device was involved.",
-        "text_origin": "Status words are copied from the tables of the linked documents. All other text is a written summary.",
+        "text_origin": "In the proof lane, each status word is translated from the level that the linked table gives, and that level is shown beside it. The other status words were assigned by the author of this page. All other text is a written summary.",
         "lanes": lanes, "empty": {"observation": "No device, qubit or error rate was measured for this record."}, "contradictions": [], "open": OPEN,
         "identity": {"commit": COMMIT, "manifests": [{"folder": f, "sha256": d} for f, (d, _) in MANIFESTS.items()]},
         "links": [{"label": "Reports and programs", "url": f"{REPO}/tree/{COMMIT}/research"}, {"label": "Upstream Lean source", "url": UPSTREAM}],
-        "credit": "The construction and the Lean theorem are the work of the QECLean bb-distance-lean project. Dan Hawkley directed the RLT study of it. No endorsement by the upstream authors is implied."}
+        "credit": "The construction and the Lean theorem are the work of the QECLean bb-distance-lean project. Dan Hawkley directed the RLT study of it. Claude, an AI system by Anthropic, wrote the programs and reports of that study, and this page with its tests. A second Claude session reviewed the first version of the page and then corrected it. ChatGPT, an AI system by OpenAI, ran the two execution audits of November 2026. No endorsement by the upstream authors is implied."}
 
 
 def outputs(files):

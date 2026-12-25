@@ -40,6 +40,10 @@ Registered here, unresolved on purpose. This record uses none of the four.
 
 1. **Before any code, 2026-12-24.** D2 first asked that a record with an observation be unreadable. The registered controls L3 and L4 need a complete test observation to be readable, or their refusals would prove nothing. D2 now asks that the words about absence disappear beside an observation.
 
+2. **After the first run, 2026-12-24.** The entry for C1 asked for d_X and the polynomials on one line, and the source has them on two. The entry now names both lines. The page and builder were right, and the expectation was wrong.
+
+3. **After the first run of the altered copies, 2026-12-24.** The new rule that level and status must match also caught what I4 and L8 try, so two altered copies went unnoticed by them. Both controls now change the level together with the status. Their registered cases and required results are the same.
+
 ## Outside
 
 New mathematics, d_X beyond the present interval, any change to RLT's accepted QEC-002 files, merge, deployment and server work.

@@ -1,10 +1,11 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "how": "cloud browser, signed out",
  "links": {
   "https://github.com/QECLean/bb-distance-lean/tree/a83cafad4d041427af4ddb54085493d3f9dd02d2": "opened",
   "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002a.md": "opened",
   "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md": "opened",
-  "https://github.com/thinkthoughts/rlt/tree/6514e29a59e2805b7feded176763318afe05b1d5/research": "opened"
+  "https://github.com/thinkthoughts/rlt/tree/6514e29a59e2805b7feded176763318afe05b1d5/research": "opened",
+  "https://github.com/thinkthoughts/quantum/blob/86c651c89b1ed51b85685be79fd5cad21de708e3/reviews/QSN-001/REVIEW.md": "opened"
  }
 }

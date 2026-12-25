@@ -1,11 +1,11 @@
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 body{background:#10151c;color:#e2e8f0;font-family:system-ui,sans-serif;max-width:760px;margin:15vh auto;padding:24px;line-height:1.7}
-h1{color:#9ac8ca;overflow-wrap:anywhere}
-h2,h3{line-height:1.35}
+h1{color:#9ac8ca;font-size:min(2em,9vw);overflow-wrap:anywhere}
+h2,h3{line-height:1.35;overflow-wrap:anywhere}
 a{color:#9ac8ca}
 :focus-visible{outline:3px solid #9ac8ca;outline-offset:3px}
-footer,.muted,dt,.id{color:#94a3b8}
+footer,.muted,dt,.id,#direction{color:#94a3b8}
 footer{margin-top:48px}
 #record{margin-top:64px;border-top:1px solid #334155;padding-top:24px}
 .lane{border:1px solid #334155;border-radius:10px;padding:4px 20px 16px;margin:24px 0}
@@ -17,7 +17,8 @@ ul.statements>li{border-top:1px solid #334155;padding:8px 0}
 .against{border-left:3px solid #e2e8f0;padding-left:12px}
 dl{margin:8px 0}
 dl>div{margin:6px 0}
-dt{font-size:14px}
+dt{font-size:14px;overflow-wrap:anywhere}
+#record a{display:inline-block;padding:3px 0}
 dd{margin:0;overflow-wrap:anywhere}
 summary{cursor:pointer;margin-top:12px}
 @media(min-width:600px){dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px}}

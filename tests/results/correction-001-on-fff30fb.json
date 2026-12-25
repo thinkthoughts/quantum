@@ -1,0 +1,153 @@
+{
+ "verdict": "FAIL",
+ "kind": "developer run",
+ "browser": "159.0.8154.112",
+ "shipped": {
+  "index.html": "4784c94cf9a90b315fbaab23e5d081831d1bea01caa319d8b6d55302b9f23ddc",
+  "record.js": "f1fd85052807b138cc523c96de8832b388971c960578002ff6cbf711fa94068e",
+  "style.css": "bca6159607061ffbcecf99e65954c238401e0759587cae93d9ca30bb9f186b50",
+  "records/index.json": "936a6bca889f6c4f39e6371ee704ff3fc3036314ab58e65137ef2f4e10f00519",
+  "records/rlt-qec-002.json": "f4d41e9370b00638cfa8db7449871d0d3d6db497b31b9b03a49f25d1cad3e7ad"
+ },
+ "controls": {
+  "I1": {
+   "result": "PASS",
+   "note": "both files identical"
+  },
+  "I2": {
+   "result": "PASS",
+   "note": "12 files, and one manifest rewritten to match its altered file"
+  },
+  "I3": {
+   "result": "PASS",
+   "note": "24 altered tables"
+  },
+  "I4": {
+   "result": "PASS"
+  },
+  "I5": {
+   "result": "PASS",
+   "note": "PASS  checker: ACCEPT: 46 witnesses with d2 c = u for every census mask; rank d2 = 41, rank d1 = 41 (certified both ways); k = 8, 256 homology classes; nonvacuity witness verified (cycle of weight 10 outside im d2, so d_X <= 10); d1 d2 = 0; | source comparisons SKIPPED, no upstream checkout given"
+  },
+  "L1": {
+   "result": "PASS"
+  },
+  "L2": {
+   "result": "PASS",
+   "note": "8 cases"
+  },
+  "L3": {
+   "result": "PASS",
+   "note": "6 cases, 2 readable counterparts"
+  },
+  "L4": {
+   "result": "PASS",
+   "note": "5 fields, each empty and each missing"
+  },
+  "L5": {
+   "result": "PASS"
+  },
+  "L6": {
+   "result": "PASS"
+  },
+  "L7": {
+   "result": "PASS",
+   "note": "6 cases"
+  },
+  "L8": {
+   "result": "PASS"
+  },
+  "L9": {
+   "result": "PASS"
+  },
+  "P1": {
+   "result": "PASS"
+  },
+  "P2": {
+   "result": "PASS"
+  },
+  "P3": {
+   "result": "PASS"
+  },
+  "P4": {
+   "result": "PASS",
+   "note": "320, 390 and 1280, all details open"
+  },
+  "P5": {
+   "result": "PASS"
+  },
+  "P6": {
+   "result": "PASS",
+   "note": "4 links opened signed out on 2026-12-23, recorded in links-opened.json"
+  },
+  "U1": {
+   "result": "PASS",
+   "note": "heading, motto, both paragraphs and footer"
+  },
+  "U2": {
+   "result": "PASS",
+   "note": "10 branches at their recorded commits"
+  },
+  "U3": {
+   "result": "PASS",
+   "note": "22 checks on a private nginx"
+  },
+  "S1": {
+   "result": "FAIL",
+   "note": "AssertionError: {'E3', 'E2', 'P6'}"
+  },
+  "S2": {
+   "result": "FAIL",
+   "note": "AttributeError: module 'build_record' has no attribute 'CITES'"
+  },
+  "S3": {
+   "result": "FAIL",
+   "note": "AssertionError: ('P1', 'P1 CERTIFICATE_CHECKED\\n\\nA search listed 46 cycles, and all of them are boundaries. Both boundary maps have rank 41. So the X sector has k = 8.\\n\\nBecause\\nCertificates that a separate short program checks.\\nTrusts\\nthe checking program and Python; a reviewed dimension argument, for k\\nSource\\nRLT-QEC-002b, section 8')"
+  },
+  "S4": {
+   "result": "FAIL",
+   "note": "AssertionError: executions share a source"
+  },
+  "S5": {
+   "result": "FAIL",
+   "note": "AssertionError: The exact value of d_X. It is 8, 9 or 10, and this record does not say which."
+  },
+  "S6": {
+   "result": "FAIL",
+   "note": "AssertionError: Status words are copied from the tables of the linked documents. All other text is a written summary."
+  },
+  "D1": {
+   "result": "FAIL",
+   "note": "AssertionError: "
+  },
+  "D2": {
+   "result": "PASS"
+  },
+  "V1": {
+   "result": "FAIL",
+   "note": "AssertionError: (320, 345)"
+  },
+  "V2": {
+   "result": "FAIL",
+   "note": "AssertionError: (320, [['RLT-QEC-002b, section 8', 20], ['RLT-QEC-002b, section 8', 20], ['RLT-QEC-002b, section 8', 20]])"
+  },
+  "V3": {
+   "result": "FAIL",
+   "note": "AssertionError: C1 STATED\n\nThe object is a 90-qubit complex over the group Z15 × Z3, given by A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹, with arithmetic modulo 2. Only one of its two sectors, X, is studied. d_X means the smallest number of qubits in an X cycle that is not a boundary.\n\nBecause\nDefinitions chosen before the calculation, following the upstream Lean source.\nSource\nRLT-QEC-002b, sections 1 and 2"
+  },
+  "V4": {
+   "result": "FAIL",
+   "note": "AssertionError: "
+  },
+  "V5": {
+   "result": "FAIL",
+   "note": "AssertionError: P2"
+  },
+  "G1": {
+   "result": "PASS"
+  },
+  "W1": {
+   "result": "PASS"
+  }
+ }
+}

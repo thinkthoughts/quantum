@@ -5,9 +5,9 @@ const LANES=[
  ["convention","Convention","What was defined or assumed.",{STATED:"Written down as a definition or assumption. It is chosen, and nothing proves it."}],
  ["proof","Mathematical proof","Arguments that cover all cases.",{
   KERNEL_CHECKED:"A small proof checker accepted every step.",
-  CERTIFICATE_CHECKED:"A short program checked an explicit certificate.",
-  REVIEWED_ARGUMENT:"A written argument was read and accepted by a reviewer. No machine checked every step.",
-  REPORTED_BY_SOURCE:"Someone else states it, and we have not checked it.",
+  CERTIFICATE_CHECKED:"A short program checked an explicit certificate. Level V in the source.",
+  REVIEWED_ARGUMENT:"A written argument was read and accepted by a reviewer. No machine checked every step. Level R in the source.",
+  REPORTED_BY_SOURCE:"Someone else states it, and we have not checked it. Marked as reported in the source.",
   NONE_RECORDED:"Nothing is recorded in this lane."}],
  ["execution","Computational execution","Programs that ran.",{
   PASS:"The run did what was written down in advance.",FAIL:"The run contradicted what was written down in advance.",DEVIATION:"The run finished and differed from the plan.",
@@ -19,8 +19,10 @@ const LANES=[
   REPORTED_BY_SOURCE:"Someone else published it, and those details are not all on record here.",
   NONE_RECORDED:"Nothing is recorded in this lane."}]];
 const STRENGTH=["NONE_RECORDED","REPORTED_BY_SOURCE","REVIEWED_ARGUMENT","CERTIFICATE_CHECKED","KERNEL_CHECKED"];
-const BOUNDS={none:"",lower:"Lower bound",upper:"Upper bound",interval:"Lower and upper bound",exact:"Exact value"};
+const BOUNDS={none:"",lower:"Lower bound",upper:"Upper bound",interval:"Lower and upper bound",exact:"Equality"};
 const COMPILER="the Lean compiler";
+// How a level in a source table is translated into a status word.
+const LEVELS={"K":"KERNEL_CHECKED","V":"CERTIFICATE_CHECKED","R":"REVIEWED_ARGUMENT","K (Lean), reported":"REPORTED_BY_SOURCE"};
 
 function readRecord(r){
  const need=ok=>{if(!ok)throw Error("unreadable");};
@@ -30,9 +32,9 @@ function readRecord(r){
  const list=(a,min)=>need(Array.isArray(a)&&a.length>=min&&a.length<=60);
  const link=l=>{keys(l,["label","url"]);text(l.label);need(/^https:\/\/github\.com\/(thinkthoughts|QECLean)\/[A-Za-z0-9._-]+\/(blob|tree)\/[0-9a-f]{40}(\/[A-Za-z0-9._\/-]+)?$/.test(l.url)&&!l.url.includes(".."));};
  keys(r,["format","id","title","summary","text_origin","lanes","empty","contradictions","open","identity","links","credit"]);
- need(r.format==="quantum-record/1");text(r.id,r.title,r.summary,r.text_origin,r.credit);
+ need(r.format==="quantum-record/2");text(r.id,r.title,r.summary,r.text_origin,r.credit);
  keys(r.lanes,LANES.map(l=>l[0]));
- const all={},extra={convention:[],proof:["bound","trusts","methods","combines"],execution:["kind"],observation:["origin","device","date","raw_data_sha256","analysis","uncertainty"]};
+ const all={},extra={convention:[],proof:["level","bound","trusts","methods","combines"],execution:["kind"],observation:["origin","device","date","raw_data_sha256","analysis","uncertainty"]};
  for(const [lane,,,words] of LANES){
   list(r.lanes[lane],0);
   for(const s of r.lanes[lane]){
@@ -41,10 +43,13 @@ function readRecord(r){
   }
  }
  keys(r.empty,LANES.map(l=>l[0]).filter(l=>!r.lanes[l].length));text(...Object.values(r.empty));
+ // Does statement i rest on statement j, directly or through others? A circle counts as yes.
+ const restsOn=(i,j,path=[])=>i===j||path.includes(i)||(all[i]?.s.combines||[]).some(x=>restsOn(x,j,[...path,i]));
+ for(const p of r.lanes.proof)list(p.combines,0);
  for(const p of r.lanes.proof){
-  need(Object.hasOwn(BOUNDS,p.bound));list(p.trusts,1);text(...p.trusts);list(p.methods,0);list(p.combines,0);if(p.methods.length)text(...p.methods);
+  need(Object.hasOwn(LEVELS,p.level)&&LEVELS[p.level]===p.status);need(Object.hasOwn(BOUNDS,p.bound));list(p.trusts,1);text(...p.trusts);list(p.methods,0);if(p.methods.length)text(...p.methods);
   if(p.methods.some(m=>["native_decide","bv_decide"].includes(m)))need(p.trusts.includes(COMPILER));
-  for(const i of p.combines)need(all[i]?.lane==="proof"&&i!==p.id&&!all[i].s.combines.length&&STRENGTH.indexOf(p.status)<=STRENGTH.indexOf(all[i].s.status));
+  for(const i of p.combines)need(all[i]?.lane==="proof"&&!restsOn(i,p.id)&&STRENGTH.indexOf(p.status)<=STRENGTH.indexOf(all[i].s.status));
  }
  for(const e of r.lanes.execution)need(["program","proof checker","simulation"].includes(e.kind));
  for(const o of r.lanes.observation){
@@ -77,7 +82,7 @@ function drawRecord(r){
  const facts=rows=>el("dl",rows.filter(x=>x[1]&&x[1].length).map(([k,v])=>el("div",[el("dt",k),el("dd",v)])));
  const against=s=>r.contradictions.filter(c=>c.proof===s.id||c.execution===s.id).map(c=>el("p",`Contradicted by ${c.proof===s.id?c.execution:c.proof}: ${c.text}`,"against"));
  const statement=s=>el("li",[el("p",[el("span",s.id,"id")," ",el("span",s.status,"status")]),el("p",s.text,"says"),...against(s),facts([
-  ["Kind",BOUNDS[s.bound]||(s.kind==="simulation"?"Simulation, which is a computation":"")],["Because",s.basis],["Trusts",(s.trusts||[]).join("; ")],["Methods",(s.methods||[]).join(", ")],
+  ["Kind",BOUNDS[s.bound]||(s.kind==="simulation"?"Simulation, which is a computation":"")],["Level in the source",s.level||""],["Because",s.basis],["Rests on",(s.combines||[]).join(", ")],["Trusts",(s.trusts||[]).join("; ")],["Methods",(s.methods||[]).join(", ")],
   ["Device",s.device||""],["Date",s.date||""],["Raw data SHA-256",s.raw_data_sha256||""],["Analysis",s.analysis||""],["Uncertainty",s.uncertainty||""],["Source",[a(s.source)]]])]);
  const lane=([key,name,what,words])=>{
   const rows=r.lanes[key],body=rows.length?el("ul",rows.map(statement),"statements"):el("p",[el("span","NONE_RECORDED","status")," ",r.empty[key]]);
@@ -91,7 +96,7 @@ function drawRecord(r){
 
 (async()=>{
  const place=document.getElementById("record");
- try{place.replaceChildren(drawRecord(await fetchRecord()));}
+ try{const r=await fetchRecord();place.replaceChildren(drawRecord(r));if(r.lanes.observation.length)document.getElementById("none-yet").remove();}
  catch{const p=document.createElement("p");p.textContent="The record could not be read, so no status is shown.";place.replaceChildren(p);}
  place.dataset.ready="yes";
 })();

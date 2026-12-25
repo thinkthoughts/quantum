@@ -70,7 +70,7 @@ def I4():
     f.write_text(f.read_text().replace('"status": "REVIEWED_ARGUMENT"', '"status": "KERNEL_CHECKED"', 1))
     r = subprocess.run([sys.executable, "-I", str(SITE / "tools/build_record.py"), "--source", A.source, "--check", "--records", str(d / "records")], capture_output=True, text=True)
     shutil.rmtree(d); assert r.returncode == 1 and "differs from the rebuilt file" in r.stdout, r.stdout
-    unreadable(Site(lambda d: (d / "records/rlt-qec-002.json").write_text((d / "records/rlt-qec-002.json").read_text().replace("REVIEWED_ARGUMENT", "KERNEL_CHECKED", 1))))
+    unreadable(Site(lambda d: (d / "records/rlt-qec-002.json").write_text((d / "records/rlt-qec-002.json").read_text().replace('"status": "CERTIFICATE_CHECKED",\n    "level": "V"', '"status": "KERNEL_CHECKED",\n    "level": "K"', 1))))
 
 
 @control
@@ -194,7 +194,7 @@ def L8():
     with Site() as s:
         s.open(); low, up, both = (s.row(i).inner_text() for i in ("P3", "P2", "P4"))
         assert "d_X ≥ 8" in low and "REVIEWED_ARGUMENT" in low and "Lower bound" in low and "CERTIFICATE_CHECKED" in up and "Upper bound" in up and "REVIEWED_ARGUMENT" in both and "CERTIFICATE_CHECKED" not in both
-    for w in ("CERTIFICATE_CHECKED", "KERNEL_CHECKED"): unreadable(with_record(lambda r: find(r, "P4").update(status=w)))
+    for w in ("CERTIFICATE_CHECKED", "KERNEL_CHECKED"): unreadable(with_record(lambda r: find(r, "P4").update(status=w, level=w[0].replace("C", "V"))))
 
 
 @control
