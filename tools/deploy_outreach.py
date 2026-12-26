@@ -14,7 +14,8 @@ import tempfile
 HERE = Path(__file__).resolve().parents[1]
 FILES = ("outreach/index.html", "outreach/style.css")
 INDEX = "index.html"
-LINK = b'<p><a href="/outreach/">quantum sister outreach</a></p>\n'
+LEGACY_LINK = b'<p><a href="/outreach/">quantum sister outreach</a></p>\n'
+LINK = b'<p><a href="/outreach/" style="display:inline-block;padding:9px 15px;border:1px solid #9ac9cc;border-radius:7px;color:#9ac9cc;text-decoration:none;font-weight:600">quantum sister outreach</a></p>\n'
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -50,7 +51,8 @@ def changes(root):
     require(home is not None and b"<title>quantum.sister.now</title>" in home,
             "Homepage does not identify quantum.sister.now")
     require(home.count(b"</body>") == 1, "Expected one closing body tag")
-    require(home.count(LINK) <= 1, "Duplicate outreach links")
+    require(home.count(LINK) + home.count(LEGACY_LINK) <= 1, "Duplicate outreach links")
+    home = home.replace(LEGACY_LINK, LINK)
     require(b"/outreach/" not in home.replace(LINK, b""), "Existing outreach link differs; review manually")
     folder = root / "outreach"
     require(not folder.is_symlink() and (not folder.exists() or folder.is_dir()), "Invalid outreach directory")
